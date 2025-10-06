@@ -14,10 +14,10 @@
 
 
 
-## Ambient Functions
+# Ambient Functions
 
 
-### `HSO_fnc_cutGrass`
+## `HSO_fnc_cutGrass`
 To `HSO_fnc_cutGrass` καθαρίζει την χαμηλή βλάστηση στο σημείο που καθορίζεται κάνοντας spawn ένα αντικείμενο της κλάσης `"Land_ClutterCutter_small_F"` στο σημείο που δίνεται ως παράμετρος και μετά το διαγράφει προς αποφυγή υπερφόρτωσης με πολλά αντικείμενα τέτοιου τύπου.
 
 **Παράμετροι**:
@@ -31,7 +31,7 @@ To `HSO_fnc_cutGrass` καθαρίζει την χαμηλή βλάστηση σ
  - Η κύρια χρήση αυτού του function είναι η χρήση του από το `HSO_fnc_cutGrassInteraction` function (βλέπε παρακάτω), αλλά μπορεί να χρησιμοποιηθεί και με οποιοδήποτε άλλο τρόπο.
 
 
-### `HSO_fnc_cutGrassInteraction`
+## `HSO_fnc_cutGrassInteraction`
 To function αυτό, δημιουργεί ένα `holdAction` το οποίο καλεί το `HSO_fnc_cutGrass` function όταν ολοκληρωθεί η "εκτέλεσή" του "interaction".
 
 **Παράμετροι**:
