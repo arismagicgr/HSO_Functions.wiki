@@ -13,10 +13,7 @@
 Τέλος στο [Code]() μπορείς να βρεις και μία κατηγορία που ονομάζεται **Mission_Params**. Εκεί θα βρεις παραμέτρους που μπορούν να προστεθούν στο [Description.ext](https://community.bistudio.com/wiki/Description.ext) (βλέπε [CfgFunctions](https://community.bistudio.com/wiki/Description.ext#CfgFunctions) για περισσότερες λεπτομέρειες) της αποστολής σου ώστε να μπορεί ο Διαχειριστής του Server να τροποποιήσει κάποιες παραμέτρους που θα επηρεάσουν τα functions.
 
 
-
 # Ambient Functions
-
-
 ## `HSO_fnc_cutGrass`
 To `HSO_fnc_cutGrass` καθαρίζει την χαμηλή βλάστηση στο σημείο που καθορίζεται κάνοντας spawn ένα αντικείμενο της κλάσης `"Land_ClutterCutter_small_F"` στο σημείο που δίνεται ως παράμετρος και μετά το διαγράφει προς αποφυγή υπερφόρτωσης με πολλά αντικείμενα τέτοιου τύπου.
 
