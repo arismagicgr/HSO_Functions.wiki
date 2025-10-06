@@ -9,7 +9,7 @@ To `HSO_fnc_cutGrass` καθαρίζει την χαμηλή βλάστηση σ
 `[_player, 1] call HSO_fnc_cutGrass;`
 
 **Λεπτομέρειες/Πληροφορίες**:
- - Η κύρια χρήση αυτού του function είναι η χρήση του από το `HSO_fnc_cutGrassInteraction` function (βλέπε παρακάτω), αλλά μπορεί να χρησιμοποιηθεί και με οποιοδήποτε άλλο τρόπο.
+ - Η κύρια χρήση αυτού του function είναι η χρήση του από το `HSO_fnc_cutGrassInteraction` function, αλλά μπορεί να χρησιμοποιηθεί και με οποιοδήποτε άλλο τρόπο.
 
 
 ### `HSO_fnc_cutGrassInteraction`
