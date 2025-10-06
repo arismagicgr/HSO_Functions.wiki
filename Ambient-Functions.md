@@ -32,4 +32,4 @@ To function αυτό, δημιουργεί ένα `holdAction` το οποίο �
  - Το function αυτό, δημιουργήθηκε με κύριο σκοπό να καλείτε από το [initPlayerLocal.sqf](https://community.bistudio.com/wiki/Event_Scripts#initPlayerLocal.sqf) ώστε να "ενσωματώνεται" ένα hold action σε κάθε παίκτη για να μπορεί να κάνει "εκκαθάριση" της βλάστησης μπροστά από αυτόν κατά τη διάρκεια του παιχνιδιού. 
  - Μπορεί όμως να εκτελεστεί με οποιοδήποτε άλλο τρόπο.
  - Το function αποθηκεύει το ID του hold action στο namespace του _object_ στην μεταβλητή `"HSO_cutGrassInteractionID"` για να είναι δυνατή η αφαίρεση του hold action σε δεύτερο χρόνο.
- - Το function κάνει ελέγχει την ύπαρξη άλλου ίδιου hold action στο _object_ και σε περίπτωση που έχει ήδη προστεθεί, δεν εκτελείται.
+ - Το function ελέγχει την ύπαρξη άλλου ίδιου hold action στο _object_ και σε περίπτωση που έχει ήδη προστεθεί, δεν εκτελείται.
