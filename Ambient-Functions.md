@@ -37,7 +37,8 @@ To function αυτό, δημιουργεί ένα `holdAction` το οποίο �
  - [_radius_]: Απόσταση από την "πηγή" στην οποία θα απενεργοποιηθούν όλες (σχεδόν) οι λάμπες. Δυνατοί τύποι παραμέτρου: `number`. Default τιμή: `["HSO_disableLightsRadiusParam", 1000] call BIS_fnc_getParamValue`.
 
 **Παράδειγμα χρήσης**:   
-`["EMP_Center", 2000] call HSO_fnc_disableLights`, `[generator, 500] call HSO_fnc_disableLights`
+`["EMP_Center", 2000] call HSO_fnc_disableLights`,   
+`[generator, 500] call HSO_fnc_disableLights`
 
 **Λεπτομέρειες/Πληροφορίες**:
  - Η κύρια χρήση αυτού του function είναι η κλήση του από το hold action που δημιουργεί το `HSO_fnc_disableLightsInteraction`.
