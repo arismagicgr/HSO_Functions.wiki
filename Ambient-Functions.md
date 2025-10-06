@@ -1,4 +1,4 @@
-### `HSO_fnc_cutGrass`
+## `HSO_fnc_cutGrass`
 To `HSO_fnc_cutGrass` καθαρίζει την χαμηλή βλάστηση στο σημείο που καθορίζεται κάνοντας spawn ένα αντικείμενο της κλάσης `"Land_ClutterCutter_small_F"` στο σημείο που δίνεται ως παράμετρος και μετά το διαγράφει προς αποφυγή υπερφόρτωσης με πολλά αντικείμενα τέτοιου τύπου.
 
 **Παράμετροι**:
@@ -12,7 +12,7 @@ To `HSO_fnc_cutGrass` καθαρίζει την χαμηλή βλάστηση σ
  - Η κύρια χρήση αυτού του function είναι η χρήση του από το `HSO_fnc_cutGrassInteraction` function, αλλά μπορεί να χρησιμοποιηθεί και με οποιοδήποτε άλλο τρόπο.
 
 
-### `HSO_fnc_cutGrassInteraction`
+## `HSO_fnc_cutGrassInteraction`
 To function αυτό, δημιουργεί ένα `holdAction` το οποίο καλεί το `HSO_fnc_cutGrass` function όταν ολοκληρωθεί η "εκτέλεσή" του "interaction".
 
 **Παράμετροι**:
@@ -29,7 +29,7 @@ To function αυτό, δημιουργεί ένα `holdAction` το οποίο �
  - Το function αποθηκεύει το ID του hold action στο namespace του _object_ στην μεταβλητή `"HSO_cutGrassInteractionID"` για να είναι δυνατή η αφαίρεση του hold action σε δεύτερο χρόνο.
  - Το function ελέγχει την ύπαρξη άλλου ίδιου hold action στο _object_ και σε περίπτωση που έχει ήδη προστεθεί, δεν εκτελείται.
 
-### `HSO_disableLights`
+## `HSO_disableLights`
 Αυτό το function σβήνει όλες (σχεδόν) τις λάμπες σε συγκεκριμένη απόσταση από συγκεκριμένο σημείο που θέτετε ως παράμετρος.
 
 **Παράμετροι**:
