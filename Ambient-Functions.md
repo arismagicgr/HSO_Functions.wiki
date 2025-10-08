@@ -29,7 +29,7 @@ To function αυτό, δημιουργεί ένα `holdAction` το οποίο �
  - Το function αποθηκεύει το ID του hold action στο namespace του _object_ στην μεταβλητή `"HSO_cutGrassInteractionID"` για να είναι δυνατή η αφαίρεση του hold action σε δεύτερο χρόνο.
  - Το function ελέγχει την ύπαρξη άλλου ίδιου hold action στο _object_ και σε περίπτωση που έχει ήδη προστεθεί, δεν εκτελείται.
 
-## `HSO_disableLights`
+## `HSO_fnc_disableLights`
 Αυτό το function σβήνει όλες (σχεδόν) τις λάμπες σε συγκεκριμένη απόσταση από συγκεκριμένο σημείο που θέτετε ως παράμετρος.
 
 **Παράμετροι**:
@@ -44,4 +44,26 @@ To function αυτό, δημιουργεί ένα `holdAction` το οποίο �
  - Η κύρια χρήση αυτού του function είναι η κλήση του από το hold action που δημιουργεί το `HSO_fnc_disableLightsInteraction`.
  - Το function ψάχνει να βρει όλα τα αντικείμενα που η κλάση τους "κληρονομεί" από την `"Lamps_Base_F"`, τα οποία περιλλαμβάνουν τις περισσότερες (αν όχι όλες) τις **λάμπες** του παιχνιδιού. Είναι πιθανό κάποια αντικείμενα που σχετίζονται με φωτισμό (όπως κάποια light sources αντικείμενα) να μην επηρεαστούν.
  - Το function θέτει το [damage](https://community.bistudio.com/wiki/damage) των αντικειμένων αυτών σε `0.99` το οποίο σημαίνει πως το αποτέλεσμα του function αυτού είναι αναστρέψιμο (θέτωντα το [damage](https://community.bistudio.com/wiki/damage) των αντικειμένων πάλι σε τιμή `0`).
- - Το function, για την τιμή του _radius_, σε περίπτωση που δεν δωθεί κάποια τιμή μέσω των arguments του function, ψάχνει αυτόματα να βρει μία _mission parameter_ με τίτλο `"disableLightsRadiusParam"`. Σε περίπτωση που δεν την βρει, παίρνει την τιμή `1000`.
+ - Το function, για την τιμή του _radius_, σε περίπτωση που δεν δωθεί κάποια τιμή μέσω των arguments του function, ψάχνει αυτόματα να βρει μία _mission parameter_ με τίτλο `"disableLightsRadiusParam"` για να πάρει την τιμή της από αυτή. Σε περίπτωση που δεν βρει τέτοια mission parameter, παίρνει την τιμή `1000`.
+
+## `HSO_fnc_disableLightsInteraction`
+Αυτό το function δημιουργεί ένα interaction (hold action) σε ένα αντικείμενο, με το οποίο οι παίκτες μπορούν να απενεργοποιήσουν (σχεδό) όλες τις λάμπες σε μία περιοχή σε απόσταση από το σημείο που ορίζεται σε ακτίνα που επίσης ορίζεται από τα arguments του function. Το function αυτό, κάνει χρήση του `HSO_fnc_disableLights` function.
+
+
+**Παράμετροι**:    
+ - [_object_]: Το αντικείμενο στο οποίο θα "προσκοληθεί" το hold action. Το αντικείμενο θα χρησιμοποιηθεί και ως _centre_ σε περίπτωση που δεν "δωθεί" κάποιο "επίκεντρο" γύρο από το οποίο θα "απενεργοποιηθούν" οι λάμπες. Δυνατοί τύποι παραμέτρου: `object`. Default τιμή: `objNull`.
+ - [_destroyObject]: Παράμετρος που αν τεθεί ως `true`, το αντικείμενο θα καταστραφεί με την ολοκλήρωση του hold action. Πιθανοί τύποι παραμέτρου: `boolean`. Default τιμή: `false`.
+ - [_radius_]: Η ακτίνα γύρω από το "επίκεντρο" (_centre_) στην οποία θα απενεργοποιηθούν (σχεδόν) οι λάμπες. Δυνατοί τύποι παραμέτρου: `number`. Default τιμή: `["disableLightsRadiusParam", 1000] call BIS_fnc_getParamValue`.
+ - [_centre_]: Το "επίκεντρο" γύρω από το οποίο, σε απόσταση _radius_ θα απενεργοποιηθούν οι λάμπες. Δυνατοί τύποι παραμέτρου: `object`, `string` (marker). Default τιμή: `objNull`
+ - [_duration_]: Ο χρόνος που χρειάζεται για να ολοκληρωθεί το hold action. Δυνατοί τύποι παραμέτρου: `number`. Default τιμή: `10`.
+
+**Παράδειγμα χρήσης**:   
+`[this, true, 800, this, 30] call HSO_fnc_disableLightsInteraction` (στο init box/field εντός αντικειμένου στον 3den Editor)    
+`[generator, false, 1000, "disableLightsCentre", 5] call HSO_fnc_disableLightsInteraction`    
+`[electricTower, true, 2500, powerStation, 60] call HSO_fnc_disableLightsInteraction`     
+
+**Λεπτομέρειες/Πληροφορίες**:     
+ - To function εκτός από το interaction προσθέτει και έναν Event Handler τύπου "Killed" στο αντικείμενο που "προσκολάται" το hold action, ο οποίος, σε περίπτωση που καταστραφεί το αντικείμενο, καλέι το `HSO_fnc_disableLights` function με τα ίδια αποτελέσματα που θα είχε το hold action. Αυτό δίνει τη δυνατότητα, να απενεργοποιηθούν οι λάμπες καταστρέφοντας το αντικείμενο και με άλλες μεθόδους εκτός από το interaction (hold action), όπως π.χ. εκρηκτικά ή ΑΤ.
+ - Σε περίπτωση που δεν "θωθεί" στο function η παράμετρος _centre_, θεωρείτε ως "επίκεντρο" το αντικείμενο το ίδιο.
+ - Σε περίπτωστη που το αντικείμενο καταστραφεί με κάποιο τρόπο, το αποτέλεσμα θα είναι ακριβώς το ίδιο με το να ολοκληρωνόταν το interaction και να είχε οριστεί η παράμετρος _destroyObject_ ως `true`.
+ - Η default τιμή για την παράμετρο _radius_ "ψάχνει να βρει" μία mission parameter με τίτλο `"disableLightsRadiusParam"` για να πάρει την τιμή της από αυτή. Σε περίπτωση που δεν βρει τέτοια mission parameter, παίρνει την τιμή `1000`.
