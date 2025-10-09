@@ -14,7 +14,7 @@ To `HSO_fnc_cutGrass` καθαρίζει την χαμηλή βλάστηση σ
 <details>
 <summary>Λεπτομέρειες/Πληροφορίες</summary>
 
- - Η κύρια χρήση αυτού του function είναι η χρήση του από το `HSO_fnc_cutGrassInteraction` function, αλλά μπορεί να χρησιμοποιηθεί και με οποιοδήποτε άλλο τρόπο.
+ - Η κύρια χρήση αυτού του function είναι η χρήση του από το [HSO_fnc_cutGrassInteraction](https://github.com/arismagicgr/HSO_Functions/wiki/Ambient-Functions#hso_fnc_cutgrassinteraction) function, αλλά μπορεί να χρησιμοποιηθεί και με οποιοδήποτε άλλο τρόπο.
 
 </details>
 
