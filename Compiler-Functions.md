@@ -2,13 +2,13 @@
 
 Αυτό το function, αντιγράφει τα `className` και `loadout` των μονάδων ΑΙ (units) που είναι "συγχρονισμένα"/"συνδεδεμένα" με κάποιο αντικείμενο και τα αποθηκεύει σε ένα Hash Map με το `className` ως "κλειδί" και το `loadout` ως τιμή για κάθε μονάδα. Τέλος αποθηκεύει το Hash Map αυτό σε μία **global** μεταβλητή για χρήση από άλλα functions (όπως το `HSO_fnc_applyLoadout`) αλλά και ανεξάρτητη χρήση και διαγράφει όλες τις "συγχρονισμένες" μονάδες όπως και το αντικείμενο στο οποίο "συγχρονίστηκαν" αυτές.    
 
-### **Παράμετροι**:
+### **Παράμετροι**
 |Παράμετρος|Τύπος|Default τιμή|Περιγραφή|
 |:--------:|:---:|:----------:|:-------:|
 |_logic_|`object`|`objNull`|Το αντικείμενο στο οποίο θα συγχρονιστούν οι μονάδες.|
 |_variableName_|`"string"`|`"HSO_compiledUnits"`|Το όνομα της **global** μεταβλητής στην οποία θα αποθηκευτεί το Hash Map.|
 
-### **Παραδείγματα χρήσης**:     
+### **Παραδείγματα χρήσης**     
 `[this, "HSO_QRFUnits"] call HSO_fnc_unitCompiler;`     
 `[unitCompilerLogic, "HSO_spawnUnitsLoadoutVariable"] call HSO_fnc_unitCompiler;`     
 
@@ -30,13 +30,13 @@
 ## `HSO_fnc_groupCompiler`
 Το function αυτό συλλέγει και αποθηκεύει όλα τα στοιχεία ενός group (`className` και `loadout` για κάθε unit του group), τα αποθηκεύει σε ένα `array` και το `array` αυτό το αποθηκεύει σε ενα Hash Map, το οποίο με τη σειρά του αποθηκεύεται σε μία **global** μεταβλητή, ώστε να είναι διαθέσιμο για χρήση από άλλα functions, event handlers ή και ανεξάρτητα.
 
-### **Παράμετροι**:
+### **Παράμετροι**
 |Παράμετρος|Τύπος|Default τιμή|Περιγραφή|
 |:--------:|:---:|:----------:|:-------:|
 |_logic_|`object`|`objNull`|Το αντικείμενο στο οποίο θα συγχρονιστούν οι μονάδες.|
 |_variableName_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της **global** μεταβλητής στην οποία θα αποθηκευτεί το Hash Map.|
 
-### **Παραδείγματα χρήσης**:
+### **Παραδείγματα χρήσης**   
 `[this, "HSO_QRFGroups"] call HSO_fnc_groupCompiler;` Στο init field/box ενός Game Logic entity/object.   
 `[QRFGroupCompiler, "HSO_groupsForQRF"] call HSO_fnc_groupCompiler;`.     
 
