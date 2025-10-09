@@ -8,7 +8,7 @@
 |_logic_|`object`|`objNull`|Το αντικείμενο στο οποίο θα συγχρονιστούν οι μονάδες.|
 |_variableName_|`"string"`|`"HSO_compiledUnits"`|Το όνομα της **global** μεταβλητής στην οποία θα αποθηκευτεί το Hash Map.|
 
-**Παράδειγμα χρήσης**:
+**Παράδειγμα χρήσης**:     
 `[this, "HSO_QRFUnits"] call HSO_fnc_unitCompiler;`     
 `[unitCompilerLogic, "HSO_spawnUnitsLoadoutVariable"] call HSO_fnc_unitCompiler;`     
 
