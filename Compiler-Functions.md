@@ -87,7 +87,7 @@
 |Παράμετρος|Τύπος|Default τιμή|Περιγραφή|
 |:--------:|:---:|:----------:|:-------:|
 |_object_|`object`|`objNull`|Αντικείμενο το οποίο θα προστεθεί στο `array`.|
-|_variableName_|`"string"`|`"HSO_QRFspawnPositions"`|Όνομα της **global** μεταβλητής που θα ποθηκευτεί το `array` με τα αντικείμενα.|
+|_variableName_|`"string"`|`"HSO_QRFspawnPositions"`|Όνομα της **global** μεταβλητής που θα αποθηκευτεί το `array` με τα αντικείμενα.|
 
 ### **Παραδείγματα χρήσης**
 `[this, "HSO_QRFSpawnPosition"] call HSO_fnc_registerHelper;`     
