@@ -4,9 +4,9 @@
 
 Οι κατηγορίες που υπάρχουν είναι οι εξής:
 
- - [Ambient](https://github.com/arismagicgr/HSO_Functions/tree/Main/Ambient). Με functions που σχετίζονται με την επίδραση και την αλληλεπίδραση με το περιβάλλον.
- - [Compilers](https://github.com/arismagicgr/HSO_Functions/tree/Main/Compilers). Βοηθητικά functions που αποθηκεύουν και μερικές φορές επεξεργάζονται αλλά και χρησιμοποιούν πληροφορίες και δεδομένα.
- - [QRF](https://github.com/arismagicgr/HSO_Functions/tree/Main/QRF). Functions που σχετίζονται με το QRF system που έχει αναπτυχθεί για την "αυτοματοποίηση" της κλήσης ενισχύσεων και τμημάτων αμέσου επεμβάσεων από την ΑΙ.
+ - [Ambient](https://github.com/arismagicgr/HSO_Functions/wiki/Ambient-Functions). Με functions που σχετίζονται με την επίδραση και την αλληλεπίδραση με το περιβάλλον.
+ - [Compilers](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions). Βοηθητικά functions που αποθηκεύουν και μερικές φορές επεξεργάζονται αλλά και χρησιμοποιούν πληροφορίες και δεδομένα.
+ - [QRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions). Functions που σχετίζονται με το QRF system που έχει αναπτυχθεί για την "αυτοματοποίηση" της κλήσης ενισχύσεων και τμημάτων αμέσου επεμβάσεων από την ΑΙ.
 
 Σε κάθε ενότητα, τα functions είναι χωρισμένα και κάθε ένα "περιέχει" 4 κατηγορίες:
  1) Γενική περιγραφή
