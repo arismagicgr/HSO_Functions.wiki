@@ -82,7 +82,7 @@ To function αυτό, δημιουργεί ένα `holdAction` το οποίο �
 |_duration_|`number`|`10`|Ο χρόνος που χρειάζεται για να ολοκληρωθεί το hold action.|
 
 ### **Παράδειγμα χρήσης**   
-`[this, true, 800, this, 30] call HSO_fnc_disableLightsInteraction` (στο init box/field εντός αντικειμένου στον 3den Editor)    
+`[this, true, 800, this, 30] call HSO_fnc_disableLightsInteraction` (στο init box/field ενός αντικειμένου στον 3den Editor)    
 `[generator, false, 1000, "disableLightsCentre", 5] call HSO_fnc_disableLightsInteraction`    
 `[electricTower, true, 2500, powerStation, 60] call HSO_fnc_disableLightsInteraction`     
 
