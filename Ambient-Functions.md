@@ -11,9 +11,12 @@ To `HSO_fnc_cutGrass` καθαρίζει την χαμηλή βλάστηση σ
 **Παράδειγμα χρήσης**:   
 `[_player, 1] call HSO_fnc_cutGrass;`
 
-**Λεπτομέρειες/Πληροφορίες**:
+<details>
+<summary>Λεπτομέρειες/Πληροφορίες:</summary>
+
  - Η κύρια χρήση αυτού του function είναι η χρήση του από το `HSO_fnc_cutGrassInteraction` function, αλλά μπορεί να χρησιμοποιηθεί και με οποιοδήποτε άλλο τρόπο.
 
+</details>
 
 ## `HSO_fnc_cutGrassInteraction`
 To function αυτό, δημιουργεί ένα `holdAction` το οποίο καλεί το `HSO_fnc_cutGrass` function όταν ολοκληρωθεί η "εκτέλεσή" του "interaction".
@@ -29,11 +32,16 @@ To function αυτό, δημιουργεί ένα `holdAction` το οποίο �
 **Παράδειγμα χρήσης**:   
 `[_player, 5, 1] call HSO_fnc_cutGrassInteraction;`
 
-**Λεπτομέρειες/Πληροφορίες**:
- - Το function αυτό, δημιουργήθηκε με κύριο σκοπό να καλείτε από το [initPlayerLocal.sqf](https://community.bistudio.com/wiki/Event_Scripts#initPlayerLocal.sqf) ώστε να "ενσωματώνεται" ένα hold action σε κάθε παίκτη για να μπορεί να κάνει "εκκαθάριση" της βλάστησης μπροστά από αυτόν κατά τη διάρκεια του παιχνιδιού. 
- - Μπορεί όμως να εκτελεστεί με οποιοδήποτε άλλο τρόπο.
- - Το function αποθηκεύει το ID του hold action στο namespace του _object_ στην μεταβλητή `"HSO_cutGrassInteractionID"` για να είναι δυνατή η αφαίρεση του hold action σε δεύτερο χρόνο.
- - Το function ελέγχει την ύπαρξη άλλου ίδιου hold action στο _object_ και σε περίπτωση που έχει ήδη προστεθεί, δεν εκτελείται.
+<details>
+
+<summary>Λεπτομέρειες/Πληροφορίες:</summary>
+
+ - Το function αυτό, δημιουργήθηκε με κύριο σκοπό να καλείτε από το [initPlayerLocal.sqf](https://community.bistudio.com/wiki/Event_Scripts#initPlayerLocal.sqf) ώστε να "ενσωματώνεται" ένα hold action σε κάθε παίκτη για να μπορεί να κάνει "εκκαθάριση" της βλάστησης μπροστά από αυτόν κατά τη διάρκεια του παιχνιδιού.    
+ - Μπορεί όμως να εκτελεστεί με οποιοδήποτε άλλο τρόπο.    
+ - Το function αποθηκεύει το ID του hold action στο namespace του _object_ στην μεταβλητή `"HSO_cutGrassInteractionID"` για να είναι δυνατή η αφαίρεση του hold action σε δεύτερο χρόνο.    
+ - Το function ελέγχει την ύπαρξη άλλου ίδιου hold action στο _object_ και σε περίπτωση που έχει ήδη προστεθεί, δεν εκτελείται.    
+
+</details>
 
 ## `HSO_fnc_disableLights`
 Αυτό το function σβήνει όλες (σχεδόν) τις λάμπες σε συγκεκριμένη απόσταση από συγκεκριμένο σημείο που θέτετε ως παράμετρος.
@@ -49,11 +57,17 @@ To function αυτό, δημιουργεί ένα `holdAction` το οποίο �
 `["EMP_Center", 2000] call HSO_fnc_disableLights`   
 `[generator, 500] call HSO_fnc_disableLights`
 
-**Λεπτομέρειες/Πληροφορίες**:
- - Η κύρια χρήση αυτού του function είναι η κλήση του από το hold action που δημιουργεί το `HSO_fnc_disableLightsInteraction`.
- - Το function ψάχνει να βρει όλα τα αντικείμενα που η κλάση τους "κληρονομεί" από την `"Lamps_Base_F"`, τα οποία περιλλαμβάνουν τις περισσότερες (αν όχι όλες) τις **λάμπες** του παιχνιδιού. Είναι πιθανό κάποια αντικείμενα που σχετίζονται με φωτισμό (όπως κάποια light sources αντικείμενα) να μην επηρεαστούν.
- - Το function θέτει το [damage](https://community.bistudio.com/wiki/damage) των αντικειμένων αυτών σε `0.99` το οποίο σημαίνει πως το αποτέλεσμα του function αυτού είναι αναστρέψιμο (θέτωντα το [damage](https://community.bistudio.com/wiki/damage) των αντικειμένων πάλι σε τιμή `0`).
- - Το function, για την τιμή του _radius_, σε περίπτωση που δεν δωθεί κάποια τιμή μέσω των arguments του function, ψάχνει αυτόματα να βρει μία _mission parameter_ με τίτλο `"disableLightsRadiusParam"` για να πάρει την τιμή της από αυτή. Σε περίπτωση που δεν βρει τέτοια mission parameter, παίρνει την τιμή `1000`.
+<details>
+
+<summary>Λεπτομέρειες/Πληροφορίες:</summary>
+
+ - Η κύρια χρήση αυτού του function είναι η κλήση του από το hold action που δημιουργεί το `HSO_fnc_disableLightsInteraction`.     
+ - Δύνατε όμως να χρησιμοποιηθεί και ανεξάρτητα.
+ - Το function ψάχνει να βρει όλα τα αντικείμενα που η κλάση τους "κληρονομεί" από την `"Lamps_Base_F"`, τα οποία περιλλαμβάνουν τις περισσότερες (αν όχι όλες) τις **λάμπες** του παιχνιδιού. Είναι πιθανό κάποια αντικείμενα που σχετίζονται με φωτισμό (όπως κάποια light sources αντικείμενα) να μην επηρεαστούν.     
+ - Το function θέτει το [damage](https://community.bistudio.com/wiki/damage) των αντικειμένων αυτών σε `0.99` το οποίο σημαίνει πως το αποτέλεσμα του function αυτού είναι αναστρέψιμο (θέτωντα το [damage](https://community.bistudio.com/wiki/damage) των αντικειμένων πάλι σε τιμή `0`).     
+ - Το function, για την τιμή του _radius_, σε περίπτωση που δεν δωθεί κάποια τιμή μέσω των arguments του function, ψάχνει αυτόματα να βρει μία _mission parameter_ με τίτλο `"disableLightsRadiusParam"` για να πάρει την τιμή της από αυτή. Σε περίπτωση που δεν βρει τέτοια mission parameter, παίρνει την τιμή `1000`.     
+
+</details>
 
 ## `HSO_fnc_disableLightsInteraction`
 Αυτό το function δημιουργεί ένα interaction (hold action) σε ένα αντικείμενο, με το οποίο οι παίκτες μπορούν να απενεργοποιήσουν (σχεδό) όλες τις λάμπες σε μία περιοχή σε απόσταση από το σημείο που ορίζεται σε ακτίνα που επίσης ορίζεται από τα arguments του function. Το function αυτό, κάνει χρήση του `HSO_fnc_disableLights` function.
@@ -72,8 +86,13 @@ To function αυτό, δημιουργεί ένα `holdAction` το οποίο �
 `[generator, false, 1000, "disableLightsCentre", 5] call HSO_fnc_disableLightsInteraction`    
 `[electricTower, true, 2500, powerStation, 60] call HSO_fnc_disableLightsInteraction`     
 
-**Λεπτομέρειες/Πληροφορίες**:     
- - To function εκτός από το interaction προσθέτει και έναν Event Handler τύπου "Killed" στο αντικείμενο που "προσκολάται" το hold action, ο οποίος, σε περίπτωση που καταστραφεί το αντικείμενο, καλέι το `HSO_fnc_disableLights` function με τα ίδια αποτελέσματα που θα είχε το hold action. Αυτό δίνει τη δυνατότητα, να απενεργοποιηθούν οι λάμπες καταστρέφοντας το αντικείμενο και με άλλες μεθόδους εκτός από το interaction (hold action), όπως π.χ. εκρηκτικά ή ΑΤ.
- - Σε περίπτωση που δεν "θωθεί" στο function η παράμετρος _centre_, θεωρείτε ως "επίκεντρο" το αντικείμενο το ίδιο.
- - Σε περίπτωστη που το αντικείμενο καταστραφεί με κάποιο τρόπο, το αποτέλεσμα θα είναι ακριβώς το ίδιο με το να ολοκληρωνόταν το interaction και να είχε οριστεί η παράμετρος _destroyObject_ ως `true`.
- - Η default τιμή για την παράμετρο _radius_ "ψάχνει να βρει" μία mission parameter με τίτλο `"disableLightsRadiusParam"` για να πάρει την τιμή της από αυτή. Σε περίπτωση που δεν βρει τέτοια mission parameter, παίρνει την τιμή `1000`.
+<details>
+
+<summary>Λεπτομέρειες/Πληροφορίες:</summary>     
+
+ - To function εκτός από το interaction προσθέτει και έναν Event Handler τύπου "Killed" στο αντικείμενο που "προσκολάται" το hold action, ο οποίος, σε περίπτωση που καταστραφεί το αντικείμενο, καλέι το `HSO_fnc_disableLights` function με τα ίδια αποτελέσματα που θα είχε το hold action. Αυτό δίνει τη δυνατότητα, να απενεργοποιηθούν οι λάμπες καταστρέφοντας το αντικείμενο και με άλλες μεθόδους εκτός από το interaction (hold action), όπως π.χ. εκρηκτικά ή ΑΤ.     
+ - Σε περίπτωση που δεν "θωθεί" στο function η παράμετρος _centre_, θεωρείτε ως "επίκεντρο" το αντικείμενο το ίδιο.     
+ - Σε περίπτωστη που το αντικείμενο καταστραφεί με κάποιο τρόπο, το αποτέλεσμα θα είναι ακριβώς το ίδιο με το να ολοκληρωνόταν το interaction και να είχε οριστεί η παράμετρος _destroyObject_ ως `true`.     
+ - Η default τιμή για την παράμετρο _radius_ "ψάχνει να βρει" μία mission parameter με τίτλο `"disableLightsRadiusParam"` για να πάρει την τιμή της από αυτή. Σε περίπτωση που δεν βρει τέτοια mission parameter, παίρνει την τιμή `1000`.     
+
+</details>
