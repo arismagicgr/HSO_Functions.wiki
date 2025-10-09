@@ -83,13 +83,13 @@
 ## `HSO_fnc_registerHelper`
 Αυτό το function, προσθέτει το αντικείμενο στου οποίου το init field/box εκτελείται, σε ένα `array`, το οποίο, αποτελεί μία "δεξαμενή" αντικειμένων που έχουν σκοπό να χρησιμοποιηθούν για συγκεκριμένο σκοπό, π.χ. ως spawn positions για QRFs. To `array` αποθηκεύεται σε μία **global** μεταβλητή για να είναι διαθέσιμη σε άλλα functions ή οπουδήποτε αλλού.
 
-## **Παράμετροι**
+### **Παράμετροι**
 |Παράμετρος|Τύπος|Default τιμή|Περιγραφή|
 |:--------:|:---:|:----------:|:-------:|
 |_object_|`object`|`objNull`|Αντικείμενο το οποίο θα προστεθεί στο `array`.|
 |_variableName_|`"string"`|`"HSO_QRFspawnPositions"`|Όνομα της **global** μεταβλητής που θα ποθηκευτεί το `array` με τα αντικείμενα.|
 
-## **Παραδείγματα χρήσης**
+### **Παραδείγματα χρήσης**
 `[this, "HSO_QRFSpawnPosition"] call HSO_fnc_registerHelper;`     
 `[this, "randomWeaponCacheSpawnPosition"] call HSO_fnc_registerHelper;`
 
