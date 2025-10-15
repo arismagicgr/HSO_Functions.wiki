@@ -3,3 +3,32 @@
 Επειδή το _QRF System_ είναι σε φάση "αναπροσαρμογής" και βελτίωσης, το Wiki για αυτά τα functions θα ολοκληρωθεί όταν ολοκληρωθεί η καινούρια έκδοση του QRF System
 
 ## `HSO_fnc_callQRFEH`
+Το function αυτό, προσθέτει έναν [Group Event Handler](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#Group_Event_Handlers) (EH) τύπου [`"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) σε ένα group και αποτελεί ένα από τα "κεντρικά" functions του QRF System. Ο EH "πυροδοτείται" όταν το group αναγνωρίζει κάποιον εχθρό και ο κώδικάς του, καλεί το [HSO_fnc_callQRF]() και αμέσως μετά, αφαιρεί τον ΕΗ από το group ώστε το group να μην μπορεί να καλέσει QRF δεύτερη φορά.
+
+### Παράμετροι
+
+| Παράμετρος |                  Τύπος                    | Default τιμή    | Περιγραφή   |
+|:----------:|:-----------------------------------------:|:---------------:|:-----------:|
+| _0: group_ | `group`  | `grpNull`, `objNull`|`grpNull` | To group στο οποίο θα "προσκολληθεί" ο Event Handler.|
+| _1: delay_ |                `number`                   | `["alertTimeParam", 15] call BIS_fnc_getParamValue`|Ο χρόνος σε δευτερόλεπτα που θα καθηστερήσει να γίνει η κλήση του QRF Group. Παράμετρος που χρησιμοποιείται από την [HSO_fnc_callQRF]() function. |
+| _2: position_| `"string"`|`"HSO_QRFSpawnPositions"`|Το όνομα της global μεταβλητής που έχει δημιουργηθεί από το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και στην οποία έχουν αποθηκευτεί τα objects που αποτελούν πιθανές τοποθεσίες από στις οποίες θα γίνουν spawn τα QRF Group(s). Παράμετρος που χρησιμοποιείται από [HSO_fnc_spawnQRF]() function.|
+|_3: QRFGroups_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της global μεταβλητής όπου έχουν αποθηκευτεί τα δεδομένα από τα πιθανά QRF Groups με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Παράμετρος που χρησιμοποιείται από [HSO_fnc_spawnQRF]() function.|
+|_4: closestQRF_|`boolean`|`true`|Παράμετρος που καθορίζει αν το QRF Group θα γίνει spawn στην κοντινότερη στον group leader του _group_ πιθανή τοποθεσία QRF Spawn Position ή θα επιλεχθεί κάποια τυχαία. Παράμετρος που χρησιμοποιείται από [HSO_fnc_spawnQRF]() function.|
+|_5: canCall_|`number`|`["canCallQRFParam", 1] call BIS_fnc_getParamValue`|Παράμετρος που καθορίζει αν το QRF Group που θα γίνει spawn, θα έχει τη δυνατότητα να καλέσει και αυτό με τη σειρά του άλλο QRF Group (ουσιαστικά αν το παρόν function, εκτελεστεί και για το QRF Group). Παράμετρος που χρησιμοποιείται από [HSO_fnc_spawnQRF]() function.|
+
+### Παραδείγματα χρήσης
+`[this, 10, "spawnPos", "QRF_Groups", true, 1] call HSO_fnc_callQRFEH;` χρήση στο init field/box του group στον 3den Editor.    
+`[_unit, 20, "possibleSpawnPos", "groups", false, 0] call HSO_fnc_callQRFEH;`
+
+<details>
+
+<summary>Λεπτομέρειες/Πληροφορίες</summary>
+
+- Το function μπορεί να πάρει ως παράμετρο _group_ και κάποιο unit. Σε αυτή την περίπτωση, ο κώδικας του, "παίρνει" το group του unit αυτού.
+- Το function εκτελείται μόνο στο machine που το group είναι local. Αυτό αποσκοπεί στο να αποφευγχθεί η προσθήκη περισσοτέρων του ενός ΕΗ και δίνει μία καλύτερη λειτουγρία του function σε multiplayer και Dedicated Server "περιβάλλον".
+- Ο κώδικας κάνει έλεγχο για προηγούμενη προσθήκη ΕΗ στο ίδιο group και σε περίπτωση που έχει προστεθεί, σταματάει η εκτέλεση του function. Κύριος λόγος για αυτό είναι η απόφυγη της προσθήκης δεύτερου ΕΗ με την εκτέλεση του [HSO_fnc_initQRFSystem]() και του [HSO_fnc_initQRFSystemForPreplacedGroups]().
+- Ο κώδικας που εκτελείται όταν "πυροδοτηθεί" ο ΕΗ, αφαιρεί την μεταβλητή που δηλώνει την ύπαρξη ΕΗ στο group και έτσι μπορεί να προστεθεί πάλι ΕΗ δίνοντας τη δυνατότητα στο group να καλέσει πάλι QRF.
+- H χρήση ΕΗ, κάνει τον κώδικα πολύ αποτελεσματικό γιατί αποφεύγει την ανάγκη για κώδικα που θα ελέγχει τις συνθήκες περιοδικά.
+- To ID του ΕΗ, αποθηκεύεται στο namespace του group στη μεταβλητή `"enemyDetectedEHID"` σε περίπτωση που χρειαστεί για διαγραφή του ΕΗ σε δεύτερο χρόνο (πριν την κλήση QRF από το group όπου και διαγράφεται ο ΕΗ από τον ίδιο του τον κώδικα).
+
+</details>
