@@ -19,7 +19,7 @@ To `HSO_fnc_cutGrass` καθαρίζει την χαμηλή βλάστηση σ
 </details>
 
 ## `HSO_fnc_cutGrassInteraction`
-To function αυτό, δημιουργεί ένα `holdAction` το οποίο καλεί το [HSO_fnc_cutGrass](https://github.com/arismagicgr/HSO_Functions/wiki/Ambient-Functions#hso_fnc_cutgrass) function όταν ολοκληρωθεί η "εκτέλεσή" του "interaction".
+To function αυτό, δημιουργεί ένα `holdAction` το οποίο καλεί το [HSO_fnc_cutGrass](https://github.com/arismagicgr/HSO_Functions/wiki/Ambient-Functions#hso_fnc_cutgrass) function όταν ολοκληρωθεί η "εκτέλεση" του "interaction".
 
 ### **Παράμετροι**
 
