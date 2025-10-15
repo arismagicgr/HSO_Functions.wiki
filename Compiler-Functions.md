@@ -5,8 +5,8 @@
 ### **Παράμετροι**
 |Παράμετρος|Τύπος|Default τιμή|Περιγραφή|
 |:--------:|:---:|:----------:|:-------:|
-|_logic_|`object`|`objNull`|Το αντικείμενο στο οποίο θα συγχρονιστούν οι μονάδες.|
-|_variableName_|`"string"`|`"HSO_compiledUnits"`|Το όνομα της **global** μεταβλητής στην οποία θα αποθηκευτεί το Hash Map.|
+|_0: logic_|`object`|`objNull`|Το αντικείμενο στο οποίο θα συγχρονιστούν οι μονάδες.|
+|_1: variableName_|`"string"`|`"HSO_compiledUnits"`|Το όνομα της **global** μεταβλητής στην οποία θα αποθηκευτεί το Hash Map.|
 
 ### **Παραδείγματα χρήσης**     
 `[this, "HSO_QRFUnits"] call HSO_fnc_unitCompiler;`     
@@ -33,8 +33,8 @@
 ### **Παράμετροι**
 |Παράμετρος|Τύπος|Default τιμή|Περιγραφή|
 |:--------:|:---:|:----------:|:-------:|
-|_logic_|`object`|`objNull`|Το αντικείμενο στο οποίο θα συγχρονιστούν οι μονάδες.|
-|_variableName_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της **global** μεταβλητής στην οποία θα αποθηκευτεί το Hash Map.|
+|_0: logic_|`object`|`objNull`|Το αντικείμενο στο οποίο θα συγχρονιστούν οι μονάδες.|
+|_1: variableName_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της **global** μεταβλητής στην οποία θα αποθηκευτεί το Hash Map.|
 
 ### **Παραδείγματα χρήσης**   
 `[this, "HSO_QRFGroups"] call HSO_fnc_groupCompiler;` Στο init field/box ενός Game Logic entity/object.   
@@ -59,8 +59,8 @@
 ### **Παράμετροι**
 |Παράμετρος|Τύπος|Default τιμή|Περιγραφή|
 |:--------:|:---:|:----------:|:-------:|
-|_entity_|`group`, `object`|`grpNull`|Entity στο οποίο θα "εφαρμοστεί" το `loadout` που αντιστοιχεί στο `className` του. Σε περίπτωση που είναι τύπου `group`, θα γίνει η διαδικασία σε όλα τα units του group|
-|_variableName_|`"string"`|`"HSO_compiledUnits"`|Όνομα μεταβλητής που θα χρησιμοποιηθεί για άντληση δεδομένων για συσχετισμένα ζεύγη `className`-`loadout`.|
+|_0: entity_|`group`, `object`|`grpNull`|Entity στο οποίο θα "εφαρμοστεί" το `loadout` που αντιστοιχεί στο `className` του. Σε περίπτωση που είναι τύπου `group`, θα γίνει η διαδικασία σε όλα τα units του group|
+|_1: variableName_|`"string"`|`"HSO_compiledUnits"`|Όνομα μεταβλητής που θα χρησιμοποιηθεί για άντληση δεδομένων για συσχετισμένα ζεύγη `className`-`loadout`.|
 
 ### **Παραδείγματα χρήσης**
 `[group player, "HSO_compiledUnits"] call HSO_fnc_applyLoadout;`      
@@ -86,8 +86,8 @@
 ### **Παράμετροι**
 |Παράμετρος|Τύπος|Default τιμή|Περιγραφή|
 |:--------:|:---:|:----------:|:-------:|
-|_object_|`object`|`objNull`|Αντικείμενο το οποίο θα προστεθεί στο `array`.|
-|_variableName_|`"string"`|`"HSO_QRFspawnPositions"`|Όνομα της **global** μεταβλητής που θα αποθηκευτεί το `array` με τα αντικείμενα.|
+|_0: object_|`object`|`objNull`|Αντικείμενο το οποίο θα προστεθεί στο `array`.|
+|_1: variableName_|`"string"`|`"HSO_QRFspawnPositions"`|Όνομα της **global** μεταβλητής που θα αποθηκευτεί το `array` με τα αντικείμενα.|
 
 ### **Παραδείγματα χρήσης**
 `[this, "HSO_QRFSpawnPosition"] call HSO_fnc_registerHelper;`     
