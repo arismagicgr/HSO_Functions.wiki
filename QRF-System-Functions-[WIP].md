@@ -9,7 +9,7 @@
 
 | Παράμετρος |                  Τύπος                    | Default τιμή    | Περιγραφή   |
 |:----------:|:-----------------------------------------:|:---------------:|:-----------:|
-| _0: group_ | `group`  | `grpNull`, `objNull`|`grpNull` | To group στο οποίο θα "προσκολληθεί" ο Event Handler.|
+| _0: group_ | `group`, `object`  | `grpNull` | To group στο οποίο θα "προσκολληθεί" ο Event Handler.|
 | _1: delay_ |                `number`                   | `["alertTimeParam", 15] call BIS_fnc_getParamValue`|Ο χρόνος σε δευτερόλεπτα που θα καθηστερήσει να γίνει η κλήση του QRF Group. Παράμετρος που χρησιμοποιείται από την [HSO_fnc_callQRF]() function. |
 | _2: position_| `"string"`|`"HSO_QRFSpawnPositions"`|Το όνομα της global μεταβλητής που έχει δημιουργηθεί από το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και στην οποία έχουν αποθηκευτεί τα objects που αποτελούν πιθανές τοποθεσίες από στις οποίες θα γίνουν spawn τα QRF Group(s). Παράμετρος που χρησιμοποιείται από [HSO_fnc_spawnQRF]() function.|
 |_3: QRFGroups_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της global μεταβλητής όπου έχουν αποθηκευτεί τα δεδομένα από τα πιθανά QRF Groups με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Παράμετρος που χρησιμοποιείται από [HSO_fnc_spawnQRF]() function.|
