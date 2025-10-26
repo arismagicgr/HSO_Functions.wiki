@@ -1,6 +1,6 @@
 ## ΥΠΟ ΚΑΤΑΣΚΕΥΗ
 
-Επειδή το _QRF System_ είναι σε φάση "αναπροσαρμογής" και βελτίωσης, το Wiki για αυτά τα functions θα ολοκληρωθεί όταν ολοκληρωθεί η καινούρια έκδοση του QRF System
+Επειδή το _QRF System_ είναι σε φάση "αναπροσαρμογής" και βελτίωσης, το Wiki για αυτά τα functions θα ολοκληρωθεί όταν ολοκληρωθεί η καινούρια έκδοση του QRF System. Κατά την "συγγραφή" αυτού του wiki γίνεται και "επανεξέταση" του κώδικα και έτσι, θα γίνονται και αλλαγές στον κώδικα όπως χρειάζεται.
 
 ## `HSO_fnc_callQRFEH`
 Το function αυτό, προσθέτει έναν [Group Event Handler](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#Group_Event_Handlers) (EH) τύπου [`"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) σε ένα group και αποτελεί ένα από τα "κεντρικά" functions του QRF System. Ο EH "πυροδοτείται" όταν το group αναγνωρίζει κάποιον εχθρό και ο κώδικάς του, καλεί το [HSO_fnc_callQRF]() και αμέσως μετά, αφαιρεί τον ΕΗ από το group ώστε το group να μην μπορεί να καλέσει QRF δεύτερη φορά.
