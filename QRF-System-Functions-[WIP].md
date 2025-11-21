@@ -47,3 +47,17 @@ To function αυτό, ξεκινάει τον κώδικά του με μία "�
 |_3: QRFGroups_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της global μεταβλητής όπου έχουν αποθηκευτεί τα δεδομένα από τα πιθανά QRF Groups με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
 |_4: closestQRF_|`boolean`|`true`|Παράμετρος που καθορίζει αν το QRF Group θα γίνει spawn στην κοντινότερη στον group leader του _group_ πιθανή τοποθεσία QRF Spawn Position ή θα επιλεχθεί κάποια τυχαία. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
 |_5: canCall_|`number`|`["canCallQRFParam", 1] call BIS_fnc_getParamValue`|Παράμετρος που καθορίζει αν το QRF Group που θα γίνει spawn, θα έχει τη δυνατότητα να καλέσει και αυτό με τη σειρά του άλλο QRF Group (ουσιαστικά αν το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrfeh), εκτελεστεί για το QRF Group). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
+
+
+### Παραδείγματα χρήσης
+`[this, 10, "spawnPos", "QRF_Groups", true, 1] call HSO_fnc_callQRF;`       
+
+
+<details>     
+
+<summary>Λεπτομέρειες/Πληροφορίες</summary>
+
+- To function έχει φτιαχτεί ώστε να χρησιμοποιείται "εσωτερικά" από το QRF System αλλά μπορεί να χρησιμοποιηθεί και σε κάποιο script για την "δημίουργία" QRF Group από κάποιο κώδικα. Π.χ. στον κώδικα κάποιου trigger.
+- Το function 
+
+</details>
