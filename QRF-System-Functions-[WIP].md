@@ -10,11 +10,11 @@
 | Παράμετρος |                  Τύπος                    | Default τιμή    | Περιγραφή   |
 |:----------:|:-----------------------------------------:|:---------------:|:-----------:|
 | _0: group_ | `group`, `object`  | `grpNull` | To group στο οποίο θα "προσκολληθεί" ο Event Handler.|
-| _1: delay_ |                `number`                   | `["alertTimeParam", 15] call BIS_fnc_getParamValue`|Ο χρόνος σε δευτερόλεπτα που θα καθηστερήσει να γίνει η κλήση του QRF Group. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_callQRF]() function. |
-| _2: position_| `"string"`|`"HSO_QRFSpawnPositions"`|Το όνομα της global μεταβλητής που έχει δημιουργηθεί από το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και στην οποία έχουν αποθηκευτεί τα objects που αποτελούν πιθανές τοποθεσίες από τις οποίες θα γίνουν spawn τα QRF Group(s). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
-|_3: QRFGroups_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της global μεταβλητής όπου έχουν αποθηκευτεί τα δεδομένα από τα πιθανά QRF Groups με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
-|_4: closestQRF_|`boolean`|`true`|Παράμετρος που καθορίζει αν το QRF Group θα γίνει spawn στην κοντινότερη στον group leader του _group_ πιθανή τοποθεσία QRF Spawn Position ή θα επιλεχθεί κάποια τυχαία. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
-|_5: canCall_|`number`|`["canCallQRFParam", 1] call BIS_fnc_getParamValue`|Παράμετρος που καθορίζει αν το QRF Group που θα γίνει spawn, θα έχει τη δυνατότητα να καλέσει και αυτό με τη σειρά του άλλο QRF Group (ουσιαστικά αν το παρόν function, εκτελεστεί και για το QRF Group). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
+| _1: delay_ |                `number`                   | `["alertTimeParam", 15] call BIS_fnc_getParamValue`|Ο χρόνος σε δευτερόλεπτα που θα καθηστερήσει να γίνει η κλήση του QRF Group. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrf) function. |
+| _2: position_| `"string"`|`"HSO_QRFSpawnPositions"`|Το όνομα της global μεταβλητής που έχει δημιουργηθεί από το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και στην οποία έχουν αποθηκευτεί τα objects που αποτελούν πιθανές τοποθεσίες από τις οποίες θα γίνουν spawn τα QRF Group(s). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
+|_3: QRFGroups_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της global μεταβλητής όπου έχουν αποθηκευτεί τα δεδομένα από τα πιθανά QRF Groups με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
+|_4: closestQRF_|`boolean`|`true`|Παράμετρος που καθορίζει αν το QRF Group θα γίνει spawn στην κοντινότερη στον group leader του _group_ πιθανή τοποθεσία QRF Spawn Position ή θα επιλεχθεί κάποια τυχαία. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
+|_5: canCall_|`number`|`["canCallQRFParam", 1] call BIS_fnc_getParamValue`|Παράμετρος που καθορίζει αν το QRF Group που θα γίνει spawn, θα έχει τη δυνατότητα να καλέσει και αυτό με τη σειρά του άλλο QRF Group (ουσιαστικά αν το παρόν function, εκτελεστεί και για το QRF Group). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
 
 ### Παραδείγματα χρήσης
 `[this, 10, "spawnPos", "QRF_Groups", true, 1] call HSO_fnc_callQRFEH;` χρήση στο init field/box του group στον 3den Editor.    
@@ -34,7 +34,7 @@
 
 
 ## `HSO_fnc_callQRF`
-To function αυτό, ξεκινάει τον κώδικά του με μία "αναμονή" (suspension, [sleep](https://community.bistudio.com/wiki/sleep) ) για χρόνο που έχει οριστεί, ώστε να δωθεί στους παίκτες η δυνατότητα να εξουδετερώσουν τα μέλη του group που τους αναγνώρισε ώστε να μην γίνει κλήση QRF. Αμέσως μετά, κάνει έλεγχο για το αν υπάρχουν "ζωντανά" μέλη του group και αν υπάρχει έστω και ένα, εξετάζει αν είναι "unconscious". Σε περίπτωση που είναι unconscious, ξεκινάει πάλι από την αρχή όλη τη διαδικασία. Αν είναι έστω και ένα μέλος ζωντανό και όχι unconscious, τότε εκτελεί το [HSO_fnc_spawnQRF]() function και ολοκληρώνεται.
+To function αυτό, ξεκινάει τον κώδικά του με μία "αναμονή" (suspension, [sleep](https://community.bistudio.com/wiki/sleep) ) για χρόνο που έχει οριστεί, ώστε να δωθεί στους παίκτες η δυνατότητα να εξουδετερώσουν τα μέλη του group που τους αναγνώρισε ώστε να μην γίνει κλήση QRF. Αμέσως μετά, κάνει έλεγχο για το αν υπάρχουν "ζωντανά" μέλη του group και αν υπάρχει έστω και ένα, εξετάζει αν είναι "unconscious". Σε περίπτωση που είναι unconscious, ξεκινάει πάλι από την αρχή όλη τη διαδικασία. Αν είναι έστω και ένα μέλος ζωντανό και όχι unconscious, τότε εκτελεί το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function και ολοκληρώνεται.
 
 
 ### Παράμετροι
@@ -43,10 +43,10 @@ To function αυτό, ξεκινάει τον κώδικά του με μία "�
 |:----------:|:-----------------------------------------:|:---------------:|:-----------:|
 | _0: group_ | `group` | `grpNull`| Το group που θα γίνει ο έλεγχος αν έχει ζωντανά και θα "κάνει την κλήση" της QRF.|
 | _1: delay_ | `number`| `["alertTimeParam", 15] call BIS_fnc_getParamValue`|Ο χρόνος σε δευτερόλεπτα που θα καθηστερήσει να γίνει η κλήση του QRF Group ώστε να δοθεί η δυνατότητα στους παίκτες να εξουδετερώσουν τα units που ανήκουν στο group με σκοπό να αποτρέψουν την κλήση QRF.|
-| _2: position_| `"string"`|`"HSO_QRFSpawnPositions"`|Το όνομα της global μεταβλητής που έχει δημιουργηθεί από το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και στην οποία έχουν αποθηκευτεί τα objects που αποτελούν πιθανές τοποθεσίες από τις οποίες θα γίνουν spawn τα QRF Group(s). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
-|_3: QRFGroups_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της global μεταβλητής όπου έχουν αποθηκευτεί τα δεδομένα από τα πιθανά QRF Groups με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
-|_4: closestQRF_|`boolean`|`true`|Παράμετρος που καθορίζει αν το QRF Group θα γίνει spawn στην κοντινότερη στον group leader του _group_ πιθανή τοποθεσία QRF Spawn Position ή θα επιλεχθεί κάποια τυχαία. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
-|_5: canCall_|`number`|`["canCallQRFParam", 1] call BIS_fnc_getParamValue`|Παράμετρος που καθορίζει αν το QRF Group που θα γίνει spawn, θα έχει τη δυνατότητα να καλέσει και αυτό με τη σειρά του άλλο QRF Group (ουσιαστικά αν το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrfeh), εκτελεστεί για το QRF Group). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF]() function.|
+| _2: position_| `"string"`|`"HSO_QRFSpawnPositions"`|Το όνομα της global μεταβλητής που έχει δημιουργηθεί από το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και στην οποία έχουν αποθηκευτεί τα objects που αποτελούν πιθανές τοποθεσίες από τις οποίες θα γίνουν spawn τα QRF Group(s). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
+|_3: QRFGroups_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της global μεταβλητής όπου έχουν αποθηκευτεί τα δεδομένα από τα πιθανά QRF Groups με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
+|_4: closestQRF_|`boolean`|`true`|Παράμετρος που καθορίζει αν το QRF Group θα γίνει spawn στην κοντινότερη στον group leader του _group_ πιθανή τοποθεσία QRF Spawn Position ή θα επιλεχθεί κάποια τυχαία. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
+|_5: canCall_|`number`|`["canCallQRFParam", 1] call BIS_fnc_getParamValue`|Παράμετρος που καθορίζει αν το QRF Group που θα γίνει spawn, θα έχει τη δυνατότητα να καλέσει και αυτό με τη σειρά του άλλο QRF Group (ουσιαστικά αν το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrfeh), εκτελεστεί για το QRF Group). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
 
 
 ### Παραδείγματα χρήσης
@@ -67,3 +67,25 @@ To function αυτό, ξεκινάει τον κώδικά του με μία "�
 
 
 ## `HSO_fnc_spawnQRF`
+To function αυτό, είναι υπεύθυνο για την "δημιουργία" του QRF Group, για την εύρεση του σημείου που θα γίνει spawn το QRF Group αλλά και για τη δημιουργία του Waypoint του QRF Group. 
+
+### Παράμετροι
+
+| Παράμετρος |                  Τύπος                    | Default τιμή    | Περιγραφή   |
+|:----------:|:-----------------------------------------:|:---------------:|:-----------:|
+| _0: group_ | `group` | `grpNull` | To group που έκανε την κλήση QRF. |
+| _1: position_| `"string"`|`"HSO_QRFSpawnPositions"`|Το όνομα της global μεταβλητής που έχει δημιουργηθεί από το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και στην οποία έχουν αποθηκευτεί τα objects που αποτελούν πιθανές τοποθεσίες από τις οποίες θα γίνουν spawn τα QRF Group(s).|
+|_2: QRFGroups_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της global μεταβλητής όπου έχουν αποθηκευτεί τα δεδομένα από τα πιθανά QRF Groups με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler).|
+|_3: closestQRF_|`boolean`|`true`|Παράμετρος που καθορίζει αν το QRF Group θα γίνει spawn στην κοντινότερη στον group leader του _group_ πιθανή τοποθεσία QRF Spawn Position ή θα επιλεχθεί κάποια τυχαία.|
+|_4: canCall_|`number`|`["canCallQRFParam", 1] call BIS_fnc_getParamValue`|Παράμετρος που καθορίζει αν το QRF Group που θα γίνει spawn, θα έχει τη δυνατότητα να καλέσει και αυτό με τη σειρά του άλλο QRF Group (ουσιαστικά αν το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrfeh), εκτελεστεί για το QRF Group).|
+
+
+<details>     
+
+<summary>Λεπτομέρειες/Πληροφορίες</summary>
+
+-
+-
+- Το QRF Group δημιουργείται σύμφωνα με στοιχεία που έχουν αποθηκευτεί σε global μεταβλητή με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler) (_QRFGroups_). Επιλέγεται ένα τυχαίο group από αυτά που έχουν αποθηκευτεί στην εν λόγο μεταβλητή και δημιουργείται ένα καινούριο group του οποίου το [side](https://community.bistudio.com/wiki/side) είναι ίδιο με το [side](https://community.bistudio.com/wiki/side) του _group_ που κάλεσε το QRF.
+
+</details>
