@@ -50,13 +50,14 @@ To function αυτό, ξεκινάει τον κώδικά του με μία "�
 
 
 ### Παραδείγματα χρήσης
-`[this, 10, "spawnPos", "QRF_Groups", true, 1] call HSO_fnc_callQRF;`       
+`[this, 10, "spawnPos", "QRF_Groups", true, 1] spawn HSO_fnc_callQRF;`       
 
 
 <details>     
 
 <summary>Λεπτομέρειες/Πληροφορίες</summary>
 
+- To function **πρέπει** να εκτελεστεί σε scheduled environment, να κληθεί δηλαδή με την εντολή [spawn](https://community.bistudio.com/wiki/spawn) και όχι με την εντολή [call](https://community.bistudio.com/wiki/call).
 - To function έχει φτιαχτεί ώστε να χρησιμοποιείται "εσωτερικά" από το QRF System αλλά μπορεί να χρησιμοποιηθεί και σε κάποιο script για την "δημίουργία" QRF Group από κάποιο κώδικα. π.χ. στον κώδικα κάποιου trigger.
 - Το function όταν καλείται, ξεκινάει τον κώδικά του με μία "αναμονή"/suspension για χρόνο που ορίζεται από την παράμετρο `delay` για να δωθεί ο χρόνος στους παίκτες να εξουδετερώσουν **όλα** τα units του group ώστε να αποτρέψουν την κλήση QRF.
 - Μετά το πέρας της "αναμονής", ο κώδικας του function, ελέγχει αν υπάρχουν "ζωντανά" units που ανήκουν στο group και αν υπάρχει έστω και ένα, συνεχίζει ελέγχοντας αν είναι σε κατάσταση "incapacitated". Σε περίπτωση που δεν υπάρχουν "ζωντανά" units μετά την "αναμονή", ο κώδικας σταματάει και δεν υπάρχει κλήση QRF.
@@ -80,14 +81,17 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 |_4: canCall_|`number`|`["canCallQRFParam", 1] call BIS_fnc_getParamValue`|Παράμετρος που καθορίζει αν το QRF Group που θα γίνει spawn, θα έχει τη δυνατότητα να καλέσει και αυτό με τη σειρά του άλλο QRF Group (ουσιαστικά αν το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrfeh), εκτελεστεί για το QRF Group).|
 
 ### Παραδείγματα χρήσης
-`place holder`   
+`[group player, "QRFSpawnPositions", "QRFGroupData", true, 1] call HSO_fnc_spawnQRF;`    
+`[this, "HSO_QRFSpawnPosVar", "HSO_QRFGroupData", false, 0] call HSO_fnc_spawnQRF;`, από init box/field κάποιου group.   
 
 <details>     
 
 <summary>Λεπτομέρειες/Πληροφορίες</summary>
 
--
--
+- Αυτό το function χρησιμοποιείται κυρίως εσωτερικά στο QRF System αλλά μπορεί να χρησιμοποιηθεί και μεμονομένα, αρκεί να "περαστούν" παράμετροι των οποίων οι μεταβλητές θα περιέχουν τα απαραίτητα στοιχεία που χρειάζεται το function (κυρίως η 2η και 3η παράμετρος που δημιουργούνται από την εκτέλεση άλλων functions μπορεί να αποτελέσει "πρόβλημα").1
+- To function πρώτα απ' όλα, επιλέγει όλα τα πιθανά spawn positions στα οποία δεν υπάρχει κάποιος παίκτης σε απόσταση **μικρότερη των 200 μέτρων** (αυτό είναι hardcoded για την ώρα αλλά είναι στα "σχέδια" να αλλάξει και να γίνει και αυτή η παράμετρος "παραμετροποιήσιμη" από τον mission maker/administrator/χρήστη).
+- Αν η παράμετρος _closestQRF_ έχει πάρει την τιμή `true`, τότε το function επιλέγει το κοντινότερο πιθανό spawn position (από αυτά που δεν έχουν παίκτες σε ακτίνα 200 μέτρων) στον group leader που κάλεσε QRF για να χρησιμοποιηθεί ως spawn position για το QRF Group.
 - Το QRF Group δημιουργείται σύμφωνα με στοιχεία που έχουν αποθηκευτεί σε global μεταβλητή με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler) (_QRFGroups_). Επιλέγεται ένα τυχαίο group από αυτά που έχουν αποθηκευτεί στην εν λόγο μεταβλητή και δημιουργείται ένα καινούριο group του οποίου το [side](https://community.bistudio.com/wiki/side) είναι ίδιο με το [side](https://community.bistudio.com/wiki/side) του _group_ που κάλεσε το QRF.
+- To function, μετά την δημιουργία του QRF Group, δημιουργεί για αυτό, ένα waypoint τύπου [**Seek & Destroy (SAD)**](https://community.bistudio.com/wiki/Waypoints#Seek_&_Destroy), με Behaviour `"AWARE"`, ταχύτητα κίνησης του QRF Group `"NORMAL"` και το [Combat Mode](https://community.bistudio.com/wiki/Combat_Modes) `"YELLOW"`. Τέλος στον κώδικα που εκτελείται όταν ολοκληρώνεται το waypoint, ενεργοποιείται το Dynamic Simulation για το QRF Group ώστε αν είναι ενεργό το [Dynamic Simulation System](https://community.bistudio.com/wiki/Arma_3:_Dynamic_Simulation), να προστεθεί το QRF Group στα monitored groups του συστήματος ώστε να εξοικονομηθούν πόροι.
 
 </details>
