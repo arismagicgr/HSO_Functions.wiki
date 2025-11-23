@@ -104,7 +104,7 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 
 | Παράμετρος |                  Τύπος                    | Default τιμή    | Περιγραφή   |
 |:----------:|:-----------------------------------------:|:---------------:|:-----------:|
-| _0: affectedSides_ | `array` | `[east, independent]` | Array που περιέχει τα [sides](https://community.bistudio.com/wiki/side) των οποίων τα groups το function θα επηρεάσει.|
+| _0: affectedSides_ | `array` | `[east, independent]` | Array που περιέχει τις [sides](https://community.bistudio.com/wiki/side) των οποίων τα groups το function θα επηρεάσει.|
 | _1: delay_ |`number`| `["alertTimeParam", 15] call BIS_fnc_getParamValue`|Ο χρόνος σε δευτερόλεπτα που θα καθηστερήσει να γίνει η κλήση του QRF Group. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrf) function. |
 | _2: position_| `"string"`|`"HSO_QRFSpawnPositions"`|Το όνομα της global μεταβλητής που έχει δημιουργηθεί από το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και στην οποία έχουν αποθηκευτεί τα objects που αποτελούν πιθανές τοποθεσίες από τις οποίες θα γίνουν spawn τα QRF Group(s). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
 |_3: QRFGroups_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της global μεταβλητής όπου έχουν αποθηκευτεί τα δεδομένα από τα πιθανά QRF Groups με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
@@ -134,7 +134,7 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 
 | Παράμετρος |                  Τύπος                    | Default τιμή    | Περιγραφή   |
 |:----------:|:-----------------------------------------:|:---------------:|:-----------:|
-| _0: affectedSides_ | `array` | `[east, independent]` | Array που περιέχει τα [sides](https://community.bistudio.com/wiki/side) των οποίων τα groups το function θα επηρεάσει.|
+| _0: affectedSides_ | `array` | `[east, independent]` | Array που περιέχει τις [sides](https://community.bistudio.com/wiki/side) των οποίων τα groups το function θα επηρεάσει.|
 | _1: affectPrePlacedGroups_ | `boolean` | `true`| Παράμετρος που αν πάρει την τιμή `true`, τότε το function καλεί [HSO_fnc_initQRFSystemForPreplacedGrp](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_initqrfsystemforpreplacedgrp) για τις [sides](https://community.bistudio.com/wiki/side) που έχουν "περιέχονται" στην παράμετρο _affectedSides_.|
 | _2: delay_ |`number`| `["alertTimeParam", 15] call BIS_fnc_getParamValue`|Ο χρόνος σε δευτερόλεπτα που θα καθηστερήσει να γίνει η κλήση του QRF Group. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrf) function. |
 | _3: position_| `"string"`|`"HSO_QRFSpawnPositions"`|Το όνομα της global μεταβλητής που έχει δημιουργηθεί από το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και στην οποία έχουν αποθηκευτεί τα objects που αποτελούν πιθανές τοποθεσίες από τις οποίες θα γίνουν spawn τα QRF Group(s). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
@@ -153,3 +153,11 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 
 - Εκτελείται μόνο στον Server.
 - Προσθέτει έναν [Mission EH τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) που εκτελεί κώδικα που ελέγχει αν θα πρέπει να προστεθεί ένας ΕΗ σε κάθε group που δημιουργείται κατά τη διάρκεια της αποστολής, από τη στιγμή που θα εκτελεστεί αυτό το function.
+- Αν η παράμετρος _affectPreplacedGrp_ πάρει τιμή `true`, τότε, το function αυτό, στο τέλος του κώδικά του, καλεί/εκτελεί και το [HSO_fnc_initQRFSystemFroPreplacedGrp](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_initqrfsystemforpreplacedgrp) για τις [sides](https://community.bistudio.com/wiki/side) που έχουν δηλωθεί στην παράμετρο _affectedSides_.
+- Αυτό το function, δημιουργήθηκε κυρίως για να εκτελείται στο [initServer.sqf](https://community.bistudio.com/wiki/Event_Scripts#initServer.sqf) ώστε να ενεργοποιεί εξ' αρχής της αποστολής όλο το QRF System, χωρίς την ανάγκη να εκτελούνται ξεχωριστά άλλα functions. Σκοπός του είναι να απλοποιηθεί η διαδικασία ενεργοποίησης και χρήσης του QRF System.
+
+</details>
+
+
+## `HSO_fnc_terminateQRFSystem`
+Αυτό το function, τερματίζει το QRF System διαγράφοντας τον [Mission Event Handler τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) και τον [Event Handler τύπου `"EnemyDetected"](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) από τα groups, όπως και διαγράφει τις μεταβλητές που "κρατούν" τα ID αυτών στα αντίστοιχα namespaces.
