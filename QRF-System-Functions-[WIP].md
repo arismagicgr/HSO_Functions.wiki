@@ -95,3 +95,35 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 - To function, μετά την δημιουργία του QRF Group, δημιουργεί για αυτό, ένα waypoint τύπου [**Seek & Destroy (SAD)**](https://community.bistudio.com/wiki/Waypoints#Seek_&_Destroy), με Behaviour `"AWARE"`, ταχύτητα κίνησης του QRF Group `"NORMAL"` και το [Combat Mode](https://community.bistudio.com/wiki/Combat_Modes) `"YELLOW"`. Τέλος στον κώδικα που εκτελείται όταν ολοκληρώνεται το waypoint, ενεργοποιείται το Dynamic Simulation για το QRF Group ώστε αν είναι ενεργό το [Dynamic Simulation System](https://community.bistudio.com/wiki/Arma_3:_Dynamic_Simulation), να προστεθεί το QRF Group στα monitored groups του συστήματος ώστε να εξοικονομηθούν πόροι.
 
 </details>
+
+
+## `HSO_fnc_initQRFSystemForPreplacedGrp`
+Αυτό το function ουσιαστικά, εκτελεί το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrfeh) για όλα τα groups που είναι ήδη "ενεργά" όταν εκτελείται το function. Ισχύουν όλοι οι περιορισμοί που ισχύουν για το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrfeh) function.
+
+### Παράμετροι
+
+| Παράμετρος |                  Τύπος                    | Default τιμή    | Περιγραφή   |
+|:----------:|:-----------------------------------------:|:---------------:|:-----------:|
+| _0: affectedSides_ | `array` | `[east, independent]` | Array που περιέχει τα [sides](https://community.bistudio.com/wiki/side) των οποίων τα groups το function θα επηρεάσει.|
+| _1: delay_ |`number`| `["alertTimeParam", 15] call BIS_fnc_getParamValue`|Ο χρόνος σε δευτερόλεπτα που θα καθηστερήσει να γίνει η κλήση του QRF Group. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrf) function. |
+| _2: position_| `"string"`|`"HSO_QRFSpawnPositions"`|Το όνομα της global μεταβλητής που έχει δημιουργηθεί από το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και στην οποία έχουν αποθηκευτεί τα objects που αποτελούν πιθανές τοποθεσίες από τις οποίες θα γίνουν spawn τα QRF Group(s). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
+|_3: QRFGroups_|`"string"`|`"HSO_QRFGroups"`|Το όνομα της global μεταβλητής όπου έχουν αποθηκευτεί τα δεδομένα από τα πιθανά QRF Groups με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
+|_4: closestQRF_|`boolean`|`true`|Παράμετρος που καθορίζει αν το QRF Group θα γίνει spawn στην κοντινότερη στον group leader του _group_ πιθανή τοποθεσία QRF Spawn Position ή θα επιλεχθεί κάποια τυχαία. Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
+|_5: canCall_|`number`|`["canCallQRFParam", 1] call BIS_fnc_getParamValue`|Παράμετρος που καθορίζει αν το QRF Group που θα γίνει spawn, θα έχει τη δυνατότητα να καλέσει και αυτό με τη σειρά του άλλο QRF Group (ουσιαστικά αν το παρόν function, εκτελεστεί και για το QRF Group). Παράμετρος που χρησιμοποιείται από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) function.|
+
+### Παραδείγματα χρήσης
+`[[east], 15, "HSO_QRFSpawnPos", "HSO_QRFGroups", false, false] call HSO_fnc_initQRFSystemForPreplacedGrp;`    
+
+
+<details>
+
+<summary>Λεπτομέρειες/Πληροφορίες</summary>
+
+- Το function εκτελείται μόνο στον Server.
+- Επηρεάζει όλα τα groups των _affectedSides_.
+- Πριν καλέσει το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrfeh) πραγματοποιεί τους παρακάτω ελέγχους και αν κάποιο από τα παρακάτω ισχύει, τότε **δεν** προσθέτει ΕΗ στο group:
+    - Αν το group περιέχει παίκτες.
+    - Αν το group έχει ήδη ΕΗ.
+    - Αν το group έχει "σημανθεί" ώστε να μην συμπεριληφθεί στο QRF System (`<group> getVariable ["includeGrpToQRFSystem", true]`)
+
+</details>
