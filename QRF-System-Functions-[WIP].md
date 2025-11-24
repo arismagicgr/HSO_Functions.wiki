@@ -196,4 +196,4 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 
 ## `HSO_fnc_removeGrpFromQRFSystem`
 
-Το function αυτό, "αφαιρεί" το group που περνάτε ως argument στο function, από το QRF System, αφαιρώντας τον [Event Handler τύπου `"EnemyDetected"](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) και διαγράφοντας την μεταβλητή που περιέχει το ID (`"HSO_QRFEnemyDetectedEHID"`)του από το namespace του group.
+Το function αυτό, "αφαιρεί" το group που περνάτε ως argument στο function, από το QRF System, αφαιρώντας τον [Event Handler τύπου `"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) και διαγράφοντας την μεταβλητή που περιέχει το ID (`"HSO_QRFEnemyDetectedEHID"`)του από το namespace του group.
