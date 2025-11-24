@@ -173,7 +173,7 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 
 
 ## `HSO_fnc_terminateQRFSystem`
-Αυτό το function, τερματίζει το QRF System διαγράφοντας τους [Mission Event Handlers τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) και τον [Event Handler τύπου `"EnemyDetected"](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) από τα groups, όπως και να διαγράφει τις μεταβλητές που "κρατούν" τα ID αυτών στα αντίστοιχα namespaces (`HSO_QRFGroupCreatedEHID` και `"HSO_QRFEnemyDetectedEHID"` αντίστοιχα).
+Αυτό το function, τερματίζει το QRF System διαγράφοντας τους [Mission Event Handlers τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) και τον [Event Handler τύπου `"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) από τα groups, όπως και να διαγράφει τις μεταβλητές που "κρατούν" τα ID αυτών στα αντίστοιχα namespaces (`HSO_QRFGroupCreatedEHID` και `"HSO_QRFEnemyDetectedEHID"` αντίστοιχα).
 
 ### Παράμετροι
 
