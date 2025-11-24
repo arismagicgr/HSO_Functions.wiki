@@ -173,7 +173,7 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 
 
 ## `HSO_fnc_terminateQRFSystem`
-Αυτό το function, τερματίζει το QRF System διαγράφοντας τους [Mission Event Handlers τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) και τον [Event Handler τύπου `"EnemyDetected"](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) από τα groups, όπως και να διαγράφει τις μεταβλητές που "κρατούν" τα ID αυτών στα αντίστοιχα namespaces.
+Αυτό το function, τερματίζει το QRF System διαγράφοντας τους [Mission Event Handlers τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) και τον [Event Handler τύπου `"EnemyDetected"](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) από τα groups, όπως και να διαγράφει τις μεταβλητές που "κρατούν" τα ID αυτών στα αντίστοιχα namespaces (`HSO_QRFGroupCreatedEHID` και `"HSO_QRFEnemyDetectedEHID"` αντίστοιχα).
 
 ### Παράμετροι
 
@@ -190,3 +190,10 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 <summary>Λεπτομέρειες/Πληροφορίες</summary>
 
 - Το function διαγράφει όλους του [Mission Event Handlers τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) των οποίων τα IDs περιέχονται στην global μεταβλητή `HSO_GroupCreatedEHID`
+- Διαγράφει επίσης και τον [Event Handler τύπου `"EnemyDetected"](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) και την μεταβλητή που περιέχει το ID του (`"HSO_QRFEnemyDetectedEHID"`) από το namespace του group, για κάθε group των [sides](https://community.bistudio.com/wiki/side) που έχουν περαστεί ως τιμές στην μεταβλητή _affectedSides_.
+
+</details>
+
+## `HSO_fnc_removeGrpFromQRFSystem`
+
+Το function αυτό, "αφαιρεί" το group που περνάτε ως argument στο function, από το QRF System, αφαιρώντας τον [Event Handler τύπου `"EnemyDetected"](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) και διαγράφοντας την μεταβλητή που περιέχει το ID (`"HSO_QRFEnemyDetectedEHID"`)του από το namespace του group.
