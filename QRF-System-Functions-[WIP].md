@@ -26,9 +26,10 @@
 
 - Το function μπορεί να πάρει ως παράμετρο _group_ και κάποιο unit. Σε αυτή την περίπτωση, ο κώδικας του, "παίρνει" το group του unit αυτού.
 - Το function εκτελείται μόνο στο machine που το group είναι local. Αυτό αποσκοπεί στο να αποφευγχθεί η προσθήκη περισσοτέρων του ενός ΕΗ και δίνει μία καλύτερη λειτουργία του function σε multiplayer και Dedicated Server "περιβάλλον".
-- Ο κώδικας κάνει έλεγχο για προηγούμενη προσθήκη ΕΗ στο ίδιο group και σε περίπτωση που έχει προστεθεί, σταματάει η εκτέλεση του function. Κύριος λόγος για αυτό είναι η απόφυγη της προσθήκης δεύτερου ΕΗ με την εκτέλεση του [HSO_fnc_initQRFSystem]() και του [HSO_fnc_initQRFSystemForPreplacedGrp]().
+- Ο κώδικας κάνει έλεγχο για προηγούμενη προσθήκη ΕΗ στο ίδιο group και σε περίπτωση που έχει προστεθεί, σταματάει η εκτέλεση του function. Κύριος λόγος για αυτό είναι η απόφυγη της προσθήκης δεύτερου ΕΗ με την εκτέλεση του [HSO_fnc_initQRFSystem](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_initqrfsystem) και του [HSO_fnc_initQRFSystemForPreplacedGrp](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_initqrfsystemforpreplacedgrp).
 - H χρήση ΕΗ, κάνει τον κώδικα πολύ αποτελεσματικό γιατί αποφεύγει την ανάγκη για κώδικα που θα ελέγχει τις συνθήκες περιοδικά.
 - To ID του ΕΗ, αποθηκεύεται στο namespace του group στη μεταβλητή `"HSO_EnemyDetectedEHID"` σε περίπτωση που χρειαστεί για διαγραφή του ΕΗ σε δεύτερο χρόνο (πριν την κλήση QRF από το group όπου και διαγράφεται ο ΕΗ από τον ίδιο του τον κώδικα).
+- Αν η παράμετρος _canCall_ δεν πάρει τιμή από τον χρήστη, ψάχνει για μία mission parameter με τίτλο `"canCallQRFParam"` και σε περίπτωση που δεν υπάρχει, τότε παίρνει την τιμή `1`.
 
 </details>
 
@@ -63,6 +64,8 @@ To function αυτό, ξεκινάει τον κώδικά του με μία "�
 - Μετά το πέρας της "αναμονής", ο κώδικας του function, ελέγχει αν υπάρχουν "ζωντανά" units που ανήκουν στο group και αν υπάρχει έστω και ένα, συνεχίζει ελέγχοντας αν είναι σε κατάσταση "incapacitated". Σε περίπτωση που δεν υπάρχουν "ζωντανά" units μετά την "αναμονή", ο κώδικας σταματάει και δεν υπάρχει κλήση QRF.
 - Σε περίπτωση που **όλα** τα "ζωντανά" units του group είναι σε κατάσταση "incapacitated", τότε ξανάκαλείται το function και ξεκινάει όλη η διαδικασία από την αρχή ("αναμονή", έλεγχος για "ζωντανά" units και έλεγχος για "incapacitated" units). Σκοπός αυτής της επανάληψης όλου του ελέγχου, είναι η πιθανότητα κάποιο από τα "incapacitated" units να "επανέθουν" από αυτή την κατάσταση σε μία λειτουργική και να μπορέσουν ουσιαστικά να καλέσουν QRF (κάτι που μπορεί για παράδειγμα να συμβεί με την χρήση του ACE3 Medical System). Αυτό δημιουργεί την ανάγκη, οι παίκτες να σιγουρευτούν πως έχουν εξουδετερώσει πλήρως όλα τα μέλη του group για να είναι σίγουροι πως δεν θα κληθεί QRF.
 - Τέλος, αν υπάρχει έστω και ένα ζωντανό και όχι "incapacitated" unit μετά το πέρας του χρόνου "αναμονής" του κώδικα, γίνεται κλήση QRF με την χρήση του [HSO_fnc_spawnQRF]() function και ο κώδικας ολοκληρώνεται.
+- Αν η παράμετρος _canCall_ δεν πάρει τιμή από τον χρήστη, ψάχνει για μία mission parameter με τίτλο `"canCallQRFParam"` και σε περίπτωση που δεν υπάρχει, τότε παίρνει την τιμή `1`.
+
 
 </details>
 
@@ -93,6 +96,8 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 - Αν η παράμετρος _closestQRF_ έχει πάρει την τιμή `true`, τότε το function επιλέγει το κοντινότερο πιθανό spawn position (από αυτά που δεν έχουν παίκτες σε ακτίνα 200 μέτρων) στον group leader που κάλεσε QRF για να χρησιμοποιηθεί ως spawn position για το QRF Group.
 - Το QRF Group δημιουργείται σύμφωνα με στοιχεία που έχουν αποθηκευτεί σε global μεταβλητή με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler) (_QRFGroups_). Επιλέγεται ένα τυχαίο group από αυτά που έχουν αποθηκευτεί στην εν λόγο μεταβλητή και δημιουργείται ένα καινούριο group του οποίου το [side](https://community.bistudio.com/wiki/side) είναι ίδιο με το [side](https://community.bistudio.com/wiki/side) του _group_ που κάλεσε το QRF.
 - To function, μετά την δημιουργία του QRF Group, δημιουργεί για αυτό, ένα waypoint τύπου [**Seek & Destroy (SAD)**](https://community.bistudio.com/wiki/Waypoints#Seek_&_Destroy), με Behaviour `"AWARE"`, ταχύτητα κίνησης του QRF Group `"NORMAL"` και το [Combat Mode](https://community.bistudio.com/wiki/Combat_Modes) `"YELLOW"`. Τέλος στον κώδικα που εκτελείται όταν ολοκληρώνεται το waypoint, ενεργοποιείται το Dynamic Simulation για το QRF Group ώστε αν είναι ενεργό το [Dynamic Simulation System](https://community.bistudio.com/wiki/Arma_3:_Dynamic_Simulation), να προστεθεί το QRF Group στα monitored groups του συστήματος ώστε να εξοικονομηθούν πόροι.
+- Αν η παράμετρος _canCall_ δεν πάρει τιμή από τον χρήστη, ψάχνει για μία mission parameter με τίτλο `"canCallQRFParam"` και σε περίπτωση που δεν υπάρχει, τότε παίρνει την τιμή `1`.
+
 
 </details>
 
@@ -125,6 +130,8 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
     - Αν το group περιέχει παίκτες.
     - Αν το group έχει ήδη ΕΗ.
     - Αν το group έχει "σημανθεί" ώστε να μην συμπεριληφθεί στο QRF System (`<group> getVariable ["includeGrpToQRFSystem", true]`)
+- Αν η παράμετρος _canCall_ δεν πάρει τιμή από τον χρήστη, ψάχνει για μία mission parameter με τίτλο `"canCallQRFParam"` και σε περίπτωση που δεν υπάρχει, τότε παίρνει την τιμή `1`.
+
 
 </details>
 
@@ -157,9 +164,29 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 - Προσθέτει έναν [Mission EH τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) που εκτελεί κώδικα που ελέγχει αν θα πρέπει να προστεθεί ένας ΕΗ σε κάθε group που δημιουργείται κατά τη διάρκεια της αποστολής, από τη στιγμή που θα εκτελεστεί αυτό το function.
 - Αν η παράμετρος _affectPreplacedGrp_ πάρει τιμή `true`, τότε, το function αυτό, στο τέλος του κώδικά του, καλεί/εκτελεί και το [HSO_fnc_initQRFSystemFroPreplacedGrp](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_initqrfsystemforpreplacedgrp) για τις [sides](https://community.bistudio.com/wiki/side) που έχουν δηλωθεί στην παράμετρο _affectedSides_.
 - Αυτό το function, δημιουργήθηκε κυρίως για να εκτελείται στο [initServer.sqf](https://community.bistudio.com/wiki/Event_Scripts#initServer.sqf) ώστε να ενεργοποιεί εξ' αρχής της αποστολής όλο το QRF System, χωρίς την ανάγκη να εκτελούνται ξεχωριστά άλλα functions. Σκοπός του είναι να απλοποιηθεί η διαδικασία ενεργοποίησης και χρήσης του QRF System.
+- Μπορεί να εκτελεστεί περισσότερες από μία φορές. Η λογική "πίσω" από αυτό, είναι να περαστούν διαφορετικές παράμετροι για κάθε [side](https://community.bistudio.com/wiki/side).
+- To ID του ΕΗ, αποθηκεύεται σε μία global μεταβλητή τύπου `array` με το όνομα `HSO_QRFGroupCreatedEHID` στο `missionNamespace`. Η μεταβλητή αυτή περιέχει ένα array το οποίο με τη σειρά του περιέχει arrays της μορφής `["GroupCreated", _id]` για κάθε [Mission EH τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) που δημιουργεί αυτό το function.
+- Αν η παράμετρος _canCall_ δεν πάρει τιμή από τον χρήστη, ψάχνει για μία mission parameter με τίτλο `"canCallQRFParam"` και σε περίπτωση που δεν υπάρχει, τότε παίρνει την τιμή `1`.
+
 
 </details>
 
 
 ## `HSO_fnc_terminateQRFSystem`
-Αυτό το function, τερματίζει το QRF System διαγράφοντας τον [Mission Event Handler τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) και τον [Event Handler τύπου `"EnemyDetected"](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) από τα groups, όπως και διαγράφει τις μεταβλητές που "κρατούν" τα ID αυτών στα αντίστοιχα namespaces.
+Αυτό το function, τερματίζει το QRF System διαγράφοντας τους [Mission Event Handlers τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) και τον [Event Handler τύπου `"EnemyDetected"](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) από τα groups, όπως και να διαγράφει τις μεταβλητές που "κρατούν" τα ID αυτών στα αντίστοιχα namespaces.
+
+### Παράμετροι
+
+| Παράμετρος |                  Τύπος                    | Default τιμή    | Περιγραφή   |
+|:----------:|:-----------------------------------------:|:---------------:|:-----------:|
+| _0: affectedSides_ | `array` | `[west, east, independent, civilian]` | Array με τις [sides](https://community.bistudio.com/wiki/side) των οποίων τα groups θα "επηρεάσει" το function.|
+
+### Παραδείγματα χρήσης
+`[[east,independent]] call HSO_fnc_terminateQRFSystem;`
+`[[independent]] call HSO_fnc_terminateQRFSystem;`
+
+<details>
+
+<summary>Λεπτομέρειες/Πληροφορίες</summary>
+
+- Το function διαγράφει όλους του [Mission Event Handlers τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) των οποίων τα IDs περιέχονται στην global μεταβλητή `HSO_GroupCreatedEHID`
