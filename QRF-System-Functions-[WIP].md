@@ -132,6 +132,8 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 ## `HSO_fnc_initQRFSystem`
 Αυτό το function ουσιαστικά "ξεκινάει" το QRF System προσθέτοντας έναν [Mission EH τύπου `"GroupCreated"`](https://community.bistudio.com/wiki/Arma_3:_Mission_Event_Handlers#GroupCreated) που εκτελεί το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrfeh) για κάθε group που δημιουργείται και πληρεί τις προϋποθέσεις που θέτουν οι παράμετροι και ισχύουν για το QRF System.
 
+### Παράμετροι
+
 | Παράμετρος |                  Τύπος                    | Default τιμή    | Περιγραφή   |
 |:----------:|:-----------------------------------------:|:---------------:|:-----------:|
 | _0: affectedSides_ | `array` | `[east, independent]` | Array που περιέχει τις [sides](https://community.bistudio.com/wiki/side) των οποίων τα groups το function θα επηρεάσει.|
