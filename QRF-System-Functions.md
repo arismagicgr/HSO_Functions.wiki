@@ -1,6 +1,44 @@
-## ΥΠΟ ΚΑΤΑΣΚΕΥΗ
+## Γενικές οδηγίες
 
-Επειδή το _QRF System_ είναι σε φάση "αναπροσαρμογής" και βελτίωσης, το Wiki για αυτά τα functions θα ολοκληρωθεί όταν ολοκληρωθεί η καινούρια έκδοση του QRF System. Κατά την "συγγραφή" αυτού του wiki γίνεται και "επανεξέταση" του κώδικα και έτσι, θα γίνονται και αλλαγές στον κώδικα όπως χρειάζεται.
+Το QRF System είναι ένα σύνολο από functions που έχουν ως σκοπό την αυτοματοποίηση κλήσης QRF ("ενισχύσεις") από την ΑΙ και συγκεκριμένα από τα **groups** της ΑΙ.      
+       
+       
+To QRF System, βασίστηκε κυρίως στον [Group Event Handler τύπου `"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) (_**ΕΗ**_) ο οποίος, εκτελεί τον κώδικά του όταν κάποιo **group** αποκτήσει "γνώση" για κάποιο εχθρικό unit ή όχημα μεγαλύτερη ή ίση με τιμή `1.5` (η εντολή [knowsAbout](https://community.bistudio.com/wiki/knowsAbout) επιστρέφει τιμή μεγαλύτερη ή ίση του `1.5`).       
+
+Όταν συμβεί κάτι τέτοιο, ο ΕΗ, εκτελεί έναν κώδικα που κάνει κάποιους ελέγχους και αν οι έλεγχοι είναι "θετικοί", τότε καλεί το function που θα ενεργοποιήσει τη διαδικασία κλήσης QRF ( [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrf) ) και _**αφαιρεί τον ΕΗ από το group ώστε να μην μπορέσει να εκτελεστεί πάλι**_.       
+> [!IMPORTANT]     
+> Η μεταβλητή που χρησιμοποιείται για να γίνει έλεγχος αν μπορεί εκ νέου να προστεθεί καινούριος ΕΗ στο group αυτό (`"HSO_QRFEnemyDetectedEHID"`), **ΔΕΝ** διαγράφεται. Για να προστεθεί καινούριος ΕΗ στο group αυτό, θα πρέπει πρώτα να διαγραφεί η μεταβλητή αυτή, είτε με κάποια εντολή (π.χ. `_group setVariable ["HSO_QRFEnemyDetectedEHID", nil, true];` ) είτε με την χρήση του [HSO_fnc_removeGrpFromQRFSystem](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_removegrpfromqrfsystem) (στο μέλλον, θα προστεθεί και function που θα κάνει "reset" ένα group).      
+
+
+To [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrf) ξεκινάει με μία "αναμονή"/suspension ( [sleep](https://community.bistudio.com/wiki/sleep) ) για χρόνο που έχει περαστεί ως παράμετρος. Ο λόγος που συμβαίνει αυτό, είναι για να γίνει μία "αδρή" προσομοίωση του χρόνου που χρειάζεται κάποιος να αντιδράσει και να ξεκινήσει μία κλήση σε βοήθεια μέσω (σταθμού) ασυρμάτου, και να δώσει στους παίκτες την δυνατότητα να εξουδετερώσουν όλα τα units του group που θα καλέσει QRF. Για να επιτευχθεί αυτό, το function, ελέγχει το αν υπάρχει έστω και ένα "ζωντανό" ( [alive](https://community.bistudio.com/wiki/alive) ) unit και αν υπάρχει, κάνει έλεγχο αν δεν είναι σε κατάσταση "incapacitated" έστω και ένα από τα "ζωντανά" units. Αν ισχύουν αυτές οι προϋποθέσεις, τότε το QRF Group γίνεται spawn από το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf), αν πάλι όλα τα "ζωντανά" units είναι σε κατάσταση "incapacitated", τότε το function ξεκινάει από την αρχή όλα τα βήματα (μαζί με την αναμονή).      
+
+Το [HSO_fnc_spawnQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_spawnqrf) με τη σειρά του, διαλέγει ένα σημείο από τα πιθανά που υπάρχουν στην κατάλληλη δεξαμενή (που έχει δημιουργηθεί με το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper) και "δημιουργεί" εκεί ένα QRF Group με σύσταση που έχει αποθηκευτεί στη "δεξαμενή" που έχει δημιουργηθεί με το [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Τέλος, προσθέτει στο QRF Group που μόλις δημιουργήθηκε ένα waypoint τύπου `Seek & Destroy (SAD)` στη θέση του group leader του group που κάλεσε QRF. Το QRF Group, φτάνοντας στο σημείο του waypoint, "προστίθεται" στο Dynamic Simulation System (αν αυτό είναι ενεργό στην αποστολή) για να μειωθεί η κατανάλωση πόρων σε περίπτωση που δεν υπάρχουν παίκτες στην κατάλληλη ακτίνα.     
+       
+
+
+### Για να χρησιμοποιηθεί το QRF System, ο χρήστης/mission maker θα πρέπει να κάνει κάποιες **απαραίτητες** ενέργειες, οι οποίες συνοψίζονται ως εξής:
+1. Δημιουργία "δεξαμενής" (pool) με "συνθέσεις"/compositions για τα QRF groups που θα "δημιουργούνται" από το QRF System.
+2. Δημιουργία "δεξαμενής" (pool) με τα πιθανά σημεία που θα γίνονται "spawn" τα QRF Groups που θα "δημιουργεί" το QRF System.
+3. Να κάνει "αρχικοποιήσει"/"ενεργοποιήσει"/initialization τα groups που θα μπορούν να καλέσουν QRFs.
+
+### Βήμα 1ο: Δημιουργία "δεξαμενής" (pool) με "συνθέσεις"/compositions για τα QRF Groups.
+Αυτό επιτυγχάνεται με την χρήση του [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Τοποθετείτε ένα αντικείμενο τύπου `Game Logic` και σε αυτό συγχρονίζεται τουλάχιστον ένα unit από όσα groups θέλει ο χρήστης να αποθηκεύσει στη δεξαμενή. Τα groups αποθηκεύονται αυτούσια, με τη σύνθεσή τους μέχρι και το inventory των unit τους. Στο `init` box/field του `Game Logic` αντικειμένου, καλείται το [HSO_fnc_groupCompiler](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_groupcompiler). Τα units, τα groups και το `Game Logic` αντικείμενο θα διαγραφούν αυτόματα κατά την εκκίνηση της αποστολής. Με τον τρόπο αυτό, μπορούν να δημιουργηθούν περισσότερες της μίας "δεξαμενές" αλλά στα functions που διαχειρίζονται την κλήση QRF, θα μπορεί να περαστεί μόνο μία δεξαμενή.
+
+### Βήμα 2ο: Δημιουργία "δεξαμενής" (pool) με τα πιθανά σημεία για spawning των QRF Groups.
+Ο χρήστης/mission maker θα πρέπει να τοποθετήσει στα σημεία που θέλει να λειτουργούν ως πιθανά spawn positions για τα QRF Groups, από ένα `Game Logic` αντικείμενο και στο `init` box/field του να καλέσει το [HSO_fnc_registerHelper](https://github.com/arismagicgr/HSO_Functions/wiki/Compiler-Functions#hso_fnc_registerhelper). Όπως και για το 1ο βήμα, μπορούν να δημιουργηθούν περισσότερες της μίας "δεξαμενές" αλλά στα functions που διαχειρίζονται την κλήση QRF, θα μπορεί να περαστεί μόνο μία δεξαμενή.
+
+### Βήμα 3ο: "Αρχικοποίηση"/"Eνεργοποιήσει"/Ιnitialization των groups.
+Αυτό πρακτικά μπορεί να επιτευχθεί με διάφορους τρόπους. Μερικοί από τους οποίους είναι οι εξής:
+1. Χρήση του [HSO_fnc_initQRFSystem](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_initqrfsystem), κατά προτίμηση στο [initServer.sqf](https://community.bistudio.com/wiki/Event_Scripts#initServer.sqf)
+2. Χρήση του [HSO_fnc_initQRFSystemForPreplacedGrp](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_initqrfsystemforpreplacedgrp), επίσης κατά προτίμηση στο [initServer.sqf](https://community.bistudio.com/wiki/Event_Scripts#initServer.sqf), αν θα υπάρχουν τοποθετημένα ήδη στον editor groups.
+3. Χρήση του [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrfeh) στο `init` box/field του κάθε **group**.
+4. Με συνδυασμούς των παραπάνω.    
+
+- Ο **3**ος τρόπος, δίνει πολύ μεγαλύτερη ευελιξία στην παραμετροποίηση, μιας και σε κάθε group μπορούν να περαστούν διαφορετικές παράμετροι, σε αντίθεση με του τρόπους **1** και **2**. Παρ' όλα αυτά, καθίστατε δύσχρηστο σε περίπτωση που υπάρχουν πολλά groups τοποθετημένα στον editor.   
+- Οι τρόποι **1** και **2** (και ειδικά ο **1**), είναι μέθοδοι που αυτοματοποιούν τη διαδικασία και διευκολύνουν την "ανάπτηξη" και τη ροή της αποστολής αλλά στερούνται κάποιου βαθμού παραμετροποίησης ανάμεσα στα groups μιας και για όλα τα groups, ισχύουν οι ίδιες παράμετροι.    
+> [!NOTE]
+> Ο τρόπος **1** είναι ο κύριος τρόπος χρήσης του QRF System σύμφωνα με τον "κατασκευαστή" του συστήματος.   
+
 
 ## `HSO_fnc_callQRFEH`
 Το function αυτό, προσθέτει έναν [Group Event Handler](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#Group_Event_Handlers) (EH) τύπου [`"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) σε ένα group και αποτελεί ένα από τα "κεντρικά" functions του QRF System. Ο EH "πυροδοτείται" όταν το group αναγνωρίζει κάποιον εχθρό και ο κώδικάς του, καλεί το [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrf) και αμέσως μετά, αφαιρεί τον ΕΗ από το group ώστε το group να μην μπορεί να καλέσει QRF δεύτερη φορά.
@@ -197,3 +235,22 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 ## `HSO_fnc_removeGrpFromQRFSystem`
 
 Το function αυτό, "αφαιρεί" το group που περνάτε ως argument στο function, από το QRF System, αφαιρώντας τον [Event Handler τύπου `"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) και διαγράφοντας την μεταβλητή που περιέχει το ID (`"HSO_QRFEnemyDetectedEHID"`)του από το namespace του group.
+
+### Παράμετροι
+
+| Παράμετρος |                  Τύπος                    | Default τιμή    | Περιγραφή   |
+|:----------:|:-----------------------------------------:|:---------------:|:-----------:|
+| _0: group_ | `group` | `grpNull` | Το group που θα αφαιρεθεί από το QRF System.|
+
+### Παράδειγμα χρήσης
+`[this] call HSO_fnc_removeGrpFromQRFSystem;`    
+`[group (cursorTarget)] call HSO_fnc_removeGrpFromQRFSystem;`     
+`[group _unit] call HSO_fnc_removeGrpFromQRFSystem;`    
+
+<details>
+
+<summary>Λεπτομέρειες/Πληροφορίες</summary>
+
+- To function αυτό, αφαιρεί τον [Event Handler τύπου `"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) από το _group_ που παιρνάτε ως παράμετρος στο function, όπως και διαγράφει την μεταβλητή που έχει αποθηκευμένο το ID του Event Handler (`"HSO_QRFEnemyDetectedEHID"`) στο `namespace` του _group_.
+
+</details>
