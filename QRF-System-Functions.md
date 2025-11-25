@@ -16,7 +16,7 @@ To [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-Syste
        
 
 
-### Για να χρησιμοποιηθεί το QRF System, ο χρήστης/mission maker θα πρέπει να κάνει κάποιες **απαραίτητες** ενέργειες, οι οποίες συνοψίζονται ως εξής:
+### Απαραίτητες ενέργειες για την χρήση του QRF System:
 1. Δημιουργία "δεξαμενής" (pool) με "συνθέσεις"/compositions για τα QRF groups που θα "δημιουργούνται" από το QRF System.
 2. Δημιουργία "δεξαμενής" (pool) με τα πιθανά σημεία που θα γίνονται "spawn" τα QRF Groups που θα "δημιουργεί" το QRF System.
 3. Να κάνει "αρχικοποιήσει"/"ενεργοποιήσει"/initialization τα groups που θα μπορούν να καλέσουν QRFs.
