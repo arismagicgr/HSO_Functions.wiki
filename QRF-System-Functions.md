@@ -68,6 +68,7 @@ To [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-Syste
 - H χρήση ΕΗ, κάνει τον κώδικα πολύ αποτελεσματικό γιατί αποφεύγει την ανάγκη για κώδικα που θα ελέγχει τις συνθήκες περιοδικά.
 - To ID του ΕΗ, αποθηκεύεται στο namespace του group στη μεταβλητή `"HSO_EnemyDetectedEHID"` σε περίπτωση που χρειαστεί για διαγραφή του ΕΗ σε δεύτερο χρόνο (πριν την κλήση QRF από το group όπου και διαγράφεται ο ΕΗ από τον ίδιο του τον κώδικα).
 - Αν η παράμετρος _canCall_ δεν πάρει τιμή από τον χρήστη, ψάχνει για μία mission parameter με τίτλο `"canCallQRFParam"` και σε περίπτωση που δεν υπάρχει, τότε παίρνει την τιμή `1`.
+- Στον κώδικα του EH, γίνεται έλεγχος για την τιμή της μεταβλητής `"canCallQRF"` που βρίσκεται στο namespace του group, η οποία έχει προεπιλεγμένη την τιμή `true` (`<group> getVariable ["canCallQRF", true]`). Αν αυτή η τιμή πάρει τιμή `false` το _group_ δεν θα μπορεί να κάνει κλήση QRF ακόμη και αν αναγνωρίσει κάποιον εχθρό. Η αλλαγή της τιμής της μεταβλητής αυτής σε `false` **_δεν διαγράφει τον EH, ούτε τη μεταβλητή που έχει αποθηκευμένο το ID του_**, οπότε, σε περίπτωση που τεθεί πάλι σε `true`, το _group_ θα μπορεί πάλι άμεσα να καλέσει QRF. O λόγος που δημιουργήθηκε αυτή η μεταβλητή (και ο έλεγχός της) είναι, για να δώσει στον χρήστη πιο άμεσο τρόπο ελέγχου της δυνατότητας κλήσης QRF από κάποιο group, χωρίς την χρήση κάποιου function, κατά τη διάρκεια της αποστολής (_runtime_).
 
 </details>
 
@@ -254,3 +255,11 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 - To function αυτό, αφαιρεί τον [Event Handler τύπου `"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) από το _group_ που παιρνάτε ως παράμετρος στο function, όπως και διαγράφει την μεταβλητή που έχει αποθηκευμένο το ID του Event Handler (`"HSO_QRFEnemyDetectedEHID"`) στο `namespace` του _group_.
 
 </details>
+
+## Χρήσιμες μεταβλητές     
+
+###`<group> setVariable ["canCallQRF", <boolean>];`
+Αυτή η μεταβλητή, ελέγχει αν ένα group μπορεί να καλέσει ή όχι QRF ακόμη και αν έχει "ενεργό" Event Handler. Δημιουργήθηκε για να δώσει την δυνατότητα στους χρήστες του QRF System να απενεργοποιούν τη δυνατότητα κάποιου group να καλεί QRF κατά τη διάρκεια της αποστολής, με έναν απλό τρόπο, χωρίς τη χρήση κάποιου function, απλά αλλάζοντας την τιμή μιας μεταβλητής στο namespace του group.       
+
+###`<group> getVariable ["HSO_QRFEnemyDetectedEHID", ["EnemyDetected", _ID]];`
+Σε αυτή τη μεταβλητή είναι αποθηκευμένο το ID του [Group Event Handler τύπου `"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) που προσθέτει στο group το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions#hso_fnc_callqrfeh). Αυτή η μεταβλητή επίσης, χρησιμοποιείται στον έλεγχο που κάνει το ίδιο function για να δει αν έχει προστεθεί στο group αυτό ΕΗ σαν αυτόν που προσθέτει το function. Σε περίπτωση που η μεταβλητή αυτή **δεν** είναι `nil` ( [isNill](https://community.bistudio.com/wiki/isNil) ), τότε, το function **δεν** προσθέτει τον ΕΗ και τερματίζει.
