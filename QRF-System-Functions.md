@@ -3,7 +3,7 @@
 Το QRF System είναι ένα σύνολο από functions που έχουν ως σκοπό την αυτοματοποίηση κλήσης QRF ("ενισχύσεις") από την ΑΙ και συγκεκριμένα από τα **groups** της ΑΙ.      
        
        
-To QRF System, βασίστηκε κυρίως στον [Group Event Handler τύπου `"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) (_**ΕΗ**_) ο οποίος, εκτελεί τον κώδικά του όταν κάποιo **group** αποκτήσει "γνώση" για κάποιο εχθρικό unit ή όχημα μεγαλύτερη ή ίση με τιμή `1.5` (η εντολή [knowsAbout](https://community.bistudio.com/wiki/knowsAbout) επιστρέφει τιμή μεγαλύτερη ή ίση του `1.5`).       
+To QRF System, βασίστηκε κυρίως στον [Group Event Handler τύπου `"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) (_**ΕΗ**_) ο οποίος, εκτελεί τον κώδικά του όταν κάποιo **group** αποκτήσει "γνώση" για κάποιο εχθρικό unit ή όχημα (η εντολή [knowsAbout](https://community.bistudio.com/wiki/knowsAbout) επιστρέφει τιμή μεγαλύτερη ή ίση του `1.5`).       
 
 Όταν συμβεί κάτι τέτοιο, ο ΕΗ, εκτελεί έναν κώδικα που κάνει κάποιους ελέγχους και αν οι έλεγχοι είναι "θετικοί", τότε καλεί το function που θα ενεργοποιήσει τη διαδικασία κλήσης QRF ( [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrf) ) και _**αφαιρεί τον ΕΗ από το group ώστε να μην μπορέσει να εκτελεστεί πάλι**_.       
 > [!IMPORTANT]     
