@@ -39,7 +39,7 @@ To [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-Syste
 > [!NOTE]
 > Ο τρόπος **1** είναι ο κύριος τρόπος χρήσης του QRF System σύμφωνα με τον "κατασκευαστή" του συστήματος.   
 
-
+# Functions
 ## `HSO_fnc_callQRFEH`
 Το function αυτό, προσθέτει έναν [Group Event Handler](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#Group_Event_Handlers) (EH) τύπου [`"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) σε ένα group και αποτελεί ένα από τα "κεντρικά" functions του QRF System. Ο EH "πυροδοτείται" όταν το group αναγνωρίζει κάποιον εχθρό και ο κώδικάς του, καλεί το [HSO_fnc_callQRF](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions-%5BWIP%5D#hso_fnc_callqrf) και αμέσως μετά, αφαιρεί τον ΕΗ από το group ώστε το group να μην μπορεί να καλέσει QRF δεύτερη φορά.
 
