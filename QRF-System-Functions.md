@@ -259,7 +259,8 @@ To function αυτό, είναι υπεύθυνο για την "δημιουρ�
 ## Χρήσιμες μεταβλητές     
 
 ### `<group> setVariable ["canCallQRF", <boolean>];`
-Αυτή η μεταβλητή, ελέγχει αν ένα group μπορεί να καλέσει ή όχι QRF ακόμη και αν έχει "ενεργό" Event Handler. Δημιουργήθηκε για να δώσει την δυνατότητα στους χρήστες του QRF System να απενεργοποιούν τη δυνατότητα κάποιου group να καλεί QRF κατά τη διάρκεια της αποστολής, με έναν απλό τρόπο, χωρίς τη χρήση κάποιου function, απλά αλλάζοντας την τιμή μιας μεταβλητής στο namespace του group.       
+Αυτή η μεταβλητή, ελέγχει αν ένα group μπορεί να καλέσει ή όχι QRF ακόμη και αν έχει "ενεργό" Event Handler. Δημιουργήθηκε για να δώσει την δυνατότητα στους χρήστες του QRF System να απενεργοποιούν τη δυνατότητα κάποιου group να καλεί QRF κατά τη διάρκεια της αποστολής, με έναν απλό τρόπο, χωρίς τη χρήση κάποιου function, απλά αλλάζοντας την τιμή μιας μεταβλητής στο namespace του group.     
+
 
 ### `<group> getVariable ["HSO_QRFEnemyDetectedEHID", ["EnemyDetected", <ID>]];`
 Σε αυτή τη μεταβλητή είναι αποθηκευμένο το ID του [Group Event Handler τύπου `"EnemyDetected"`](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#EnemyDetected) που προσθέτει στο group το [HSO_fnc_callQRFEH](https://github.com/arismagicgr/HSO_Functions/wiki/QRF-System-Functions#hso_fnc_callqrfeh). Αυτή η μεταβλητή επίσης, χρησιμοποιείται στον έλεγχο που κάνει το ίδιο function για να δει αν έχει προστεθεί στο group αυτό ΕΗ σαν αυτόν που προσθέτει το function. Σε περίπτωση που η μεταβλητή αυτή **δεν** είναι `nil` ( [isNill](https://community.bistudio.com/wiki/isNil) ), τότε, το function **δεν** προσθέτει τον ΕΗ και τερματίζει.
